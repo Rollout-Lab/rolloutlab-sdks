@@ -1,0 +1,35 @@
+# Publishes the npm packages when a v* tag is pushed, using npm trusted publishing
+# (OIDC, no npm token stored in GitHub) with provenance. Each package needs a trusted
+# publisher on npmjs.com: GitHub Actions, Rollout-Lab/rolloutlab-sdks, release.yml.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          cache: npm
+      - run: npm install -g npm@latest
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - name: Publish packages whose version is not on npm yet
+        run: |
+          for pkg in packages/core packages/js packages/cli; do
+            name=$(node -p "require('./$pkg/package.json').name")
+            version=$(node -p "require('./$pkg/package.json').version")
+            if npm view "$name@$version" version >/dev/null 2>&1; then
+              echo "$name@$version is already published, skipping"
+            else
+              npm publish -w "$pkg" --provenance --access public
+            fi
+          done

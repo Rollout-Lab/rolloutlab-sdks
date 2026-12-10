@@ -1,0 +1,42 @@
+{
+  "name": "@rolloutlab/js",
+  "version": "0.1.0",
+  "description": "Rollout Lab SDK for JavaScript & TypeScript — browsers, Node, Deno, Bun and edge.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc -b",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@rolloutlab/core": "0.1.0"
+  },
+  "homepage": "https://rolloutlab.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rollout-Lab/rolloutlab-sdks.git",
+    "directory": "packages/js"
+  },
+  "keywords": [
+    "feature-flags",
+    "feature-toggles",
+    "ab-testing",
+    "experimentation",
+    "sdk"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  }
+}

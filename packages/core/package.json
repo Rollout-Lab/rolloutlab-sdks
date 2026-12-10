@@ -1,0 +1,37 @@
+{
+  "name": "@rolloutlab/core",
+  "version": "0.1.0",
+  "description": "Rollout Lab evaluation engine and experiment statistics. Zero dependencies; runs in Node, browsers and edge runtimes.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc -b",
+    "prepack": "npm run build"
+  },
+  "homepage": "https://rolloutlab.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rollout-Lab/rolloutlab-sdks.git",
+    "directory": "packages/core"
+  },
+  "keywords": [
+    "feature-flags",
+    "experimentation",
+    "ab-testing"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  }
+}

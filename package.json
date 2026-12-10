@@ -1,0 +1,19 @@
+{
+  "name": "rolloutlab-sdks",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Rollout Lab open-source SDKs, evaluation engine, CLI/MCP server and agent plugin.",
+  "type": "module",
+  "workspaces": ["packages/core", "packages/js", "packages/cli"],
+  "scripts": {
+    "build": "npm run build -w @rolloutlab/core && npm run build -w @rolloutlab/js && npm run build -w rolloutlab",
+    "test": "vitest run",
+    "typecheck": "tsc -b"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  },
+  "engines": { "node": ">=22.13" }
+}

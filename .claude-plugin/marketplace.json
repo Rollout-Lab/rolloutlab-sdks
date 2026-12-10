@@ -1,0 +1,11 @@
+{
+  "name": "rolloutlab",
+  "owner": { "name": "Rollout Lab", "url": "https://rolloutlab.dev" },
+  "plugins": [
+    {
+      "name": "rolloutlab",
+      "source": "./integrations/agent-plugin",
+      "description": "AI-native feature flags, rollouts and experiments."
+    }
+  ]
+}
