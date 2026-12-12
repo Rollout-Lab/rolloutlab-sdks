@@ -116,6 +116,15 @@ export class RolloutlabClient {
     }
   }
 
+  /** For plugins such as @rolloutlab/guides: where and how this client talks to Rollout Lab. */
+  get connection(): { sdkKey: string; baseUrl: string; fetch: typeof fetch } {
+    return { sdkKey: this.opts.sdkKey, baseUrl: this.opts.baseUrl, fetch: this.fetchImpl };
+  }
+  /** The default context set with `context` or identify(). */
+  getContext(): EvalContext | undefined {
+    return this.context;
+  }
+
   /** Switch the default context (e.g. after login). In remote mode this re-fetches. */
   async identify(context: EvalContext): Promise<void> {
     this.context = context;

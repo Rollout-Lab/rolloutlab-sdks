@@ -4,7 +4,7 @@ import { spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
 
 /**
- * Browser sign-in for the CLI: listen on 127.0.0.1, open the WorkOS sign-in page, and wait for the
+ * Browser sign-in for the CLI: listen on 127.0.0.1, open the Rollout Lab sign-in page, and wait for the
  * server to redirect back with a human token (for the CLI) and an agent token (for the MCP server).
  */
 export async function browserLogin(baseUrl: string, opts: { open?: (url: string) => void; timeoutMs?: number } = {}) {

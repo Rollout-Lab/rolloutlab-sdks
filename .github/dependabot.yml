@@ -1,0 +1,22 @@
+# Weekly dependency updates for the public SDK repo. Each package manager is listed where its manifest lives.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+    groups:
+      dev-dependencies:
+        dependency-type: development
+  - package-ecosystem: pub
+    directory: "/packages/dart"
+    schedule:
+      interval: weekly
+  - package-ecosystem: gomod
+    directory: "/packages/go"
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly

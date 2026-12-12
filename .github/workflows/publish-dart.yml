@@ -1,0 +1,18 @@
+# Publishes packages/dart to pub.dev when a dart-v* tag is pushed, using pub.dev's automated
+# publishing (GitHub OIDC, no pub.dev token stored in GitHub). Setup, once, after the first manual
+# publish: pub.dev/packages/rolloutlab/admin > Automated publishing > Enable publishing from GitHub
+# Actions, repository Rollout-Lab/rolloutlab-sdks, tag pattern dart-v{{version}}, and require the
+# GitHub Actions environment "pub.dev" (create it in this repo's settings).
+# Release: bump version in packages/dart/pubspec.yaml and CHANGELOG.md, then push tag dart-vX.Y.Z.
+name: Publish Dart package
+on:
+  push:
+    tags: ["dart-v[0-9]+.[0-9]+.[0-9]+*"]
+jobs:
+  publish:
+    permissions:
+      id-token: write
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
+    with:
+      working-directory: packages/dart
+      environment: pub.dev

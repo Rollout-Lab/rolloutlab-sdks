@@ -1,8 +1,9 @@
 # Contributing
 
 Thanks for helping. This repo holds the open-source parts of Rollout Lab: the evaluation engine
-(`@rolloutlab/core`), the JavaScript SDK (`@rolloutlab/js`), the CLI and MCP server (`rolloutlab`)
-and the agent plugin. The hosted API and dashboard are not in this repo.
+(`@rolloutlab/core`), every language SDK under `packages/`, the CLI and MCP server (`rolloutlab`)
+and the agent plugin. The hosted API and dashboard are not in this repo. The Swift, PHP and Go mirrors
+(rolloutlab-swift, rolloutlab-php, rolloutlab-go) are read-only copies; send changes here.
 
 ```sh
 npm install

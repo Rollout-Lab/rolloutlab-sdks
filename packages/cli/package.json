@@ -1,6 +1,6 @@
 {
   "name": "rolloutlab",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Rollout Lab CLI and MCP server — manage feature flags, rollouts and experiments from your terminal or your coding agent.",
   "type": "module",
   "bin": {
@@ -8,8 +8,17 @@
     "rl": "dist/index.js"
   },
   "main": "dist/index.js",
+  "exports": {
+    ".": "./dist/index.js",
+    "./tools": {
+      "types": "./dist/tools.d.ts",
+      "default": "./dist/tools.js"
+    },
+    "./package.json": "./package.json"
+  },
   "files": [
-    "dist"
+    "dist",
+    "CHANGELOG.md"
   ],
   "license": "MIT",
   "scripts": {
@@ -17,10 +26,10 @@
     "prepack": "npm run build"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.12.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "zod": "^4.6.7"
   },
-  "homepage": "https://rolloutlab.dev",
+  "homepage": "https://rolloutlab.dev/docs/cli/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Rollout-Lab/rolloutlab-sdks.git",
@@ -38,5 +47,9 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "bugs": {
+    "url": "https://rolloutlab.dev/support/",
+    "email": "support@rolloutlab.dev"
   }
 }

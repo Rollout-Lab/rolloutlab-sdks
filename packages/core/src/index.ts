@@ -11,3 +11,5 @@ export {
   type ExperimentAnalysis,
 } from "./stats.js";
 export { booleanFlag, multivariateFlag, percentRollout } from "./builders.js";
+export * from "./guides.js";
+export * from "./guide-eligibility.js";
