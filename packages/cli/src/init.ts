@@ -16,7 +16,9 @@ The \`rolloutlab\` MCP server is configured for coding agents; the \`rolloutlab\
   (or \`npx rolloutlab flags create <key>\`); it starts OFF everywhere.
 - Flag keys: lowercase kebab-case, namespaced by area — \`checkout.one-page\`, \`search.semantic\`.
 - Keep the old code path as the fallback. Read flags through the SDK, never hard-code values.
-- Roll out: development 100% → staging → production 1% → 10% → 50% → 100%. Always give a reason.
+  SDKs: \`@rolloutlab/js\` (JavaScript/TypeScript), \`rolloutlab\` on pub.dev (Flutter/Dart),
+  \`rolloutlab.dev/go\` (Go).
+- Roll out: development 100% → int → production 1% → 10% → 50% → 100%. Always give a reason.
 - Production is protected: agent changes there become change requests a human approves.
 - When a flag has served one variation to everyone for two weeks, remove it from code, then archive it
   (\`find_stale_flags\` + \`scan_code_references\`).
@@ -51,7 +53,7 @@ export function initRepo(root: string, opts: { project: string; environment?: st
   }
   if (targets.includes("cursor")) {
     writeJsonMerge(join(root, ".cursor", "mcp.json"), (cur) => ({ ...cur, mcpServers: { ...(cur.mcpServers ?? {}), rolloutlab: MCP_ENTRY } }));
-    written.push(".cursor/mcp.json (Cursor)");
+    written.push(".cursor/mcp.json (Grok Build editor, formerly Cursor)");
   }
   const toml = `\n[mcp_servers.rolloutlab]\ncommand = "npx"\nargs = ["-y", "rolloutlab@latest", "mcp"]\n`;
   const appendToml = (rel: string, label: string) => {
@@ -73,7 +75,7 @@ export function initRepo(root: string, opts: { project: string; environment?: st
       ? cur.replace(/<!-- rolloutlab:start -->[\s\S]*<!-- rolloutlab:end -->\n?/, AGENTS_MD_SECTION)
       : `${cur.trimEnd()}\n\n${AGENTS_MD_SECTION}`;
     writeFileSync(p, next);
-    written.push("AGENTS.md (read by Claude Code, Grok Build, Codex, Cursor…)");
+    written.push("AGENTS.md (read by Claude Code, Codex, Grok Build and others)");
   }
   return written;
 }

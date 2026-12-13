@@ -1,0 +1,26 @@
+name: rolloutlab
+description: >-
+  Rollout Lab feature flags and experiments for Dart and Flutter. Local
+  evaluation for Dart servers, remote evaluation for Flutter apps, with
+  offline cache and a change stream for rebuilding widgets.
+version: 0.1.0
+homepage: https://rolloutlab.dev
+repository: https://github.com/Rollout-Lab/rolloutlab-sdks/tree/main/packages/dart
+issue_tracker: https://github.com/Rollout-Lab/rolloutlab-sdks/issues
+documentation: https://rolloutlab.dev/docs/flutter/
+topics:
+  - feature-flags
+  - ab-testing
+  - experimentation
+  - remote-config
+  - flutter
+
+environment:
+  sdk: ^3.4.0
+
+dependencies:
+  http: ^1.2.0
+
+dev_dependencies:
+  lints: ^5.0.0
+  test: ^1.25.0

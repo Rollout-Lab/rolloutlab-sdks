@@ -1,0 +1,2460 @@
+{
+  "version": 1,
+  "note": "Generated from @rolloutlab/core selectGuide(). `flags` stands in for the flag lookup: a missing key means the flag doesn't exist.",
+  "cases": [
+    {
+      "name": "no guides",
+      "input": {
+        "guides": [],
+        "context": {
+          "key": "user-1"
+        },
+        "activation": {
+          "type": "page",
+          "url": "/"
+        },
+        "now": 1803902400000
+      },
+      "expected": {
+        "guide": null,
+        "auto": false,
+        "candidates": []
+      }
+    },
+    {
+      "name": "page trigger, any url",
+      "input": {
+        "guides": [
+          {
+            "key": "a",
+            "version": 1,
+            "type": "modal",
+            "name": "a",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page"
+            },
+            "frequency": {
+              "type": "once"
+            }
+          }
+        ],
+        "context": {
+          "key": "user-1"
+        },
+        "activation": {
+          "type": "page",
+          "url": "/"
+        },
+        "now": 1803902400000
+      },
+      "expected": {
+        "guide": "a",
+        "auto": true,
+        "candidates": [
+          {
+            "key": "a",
+            "eligible": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "url glob on path",
+      "input": {
+        "guides": [
+          {
+            "key": "a",
+            "version": 1,
+            "type": "modal",
+            "name": "a",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page",
+              "url": "/settings/*"
+            },
+            "frequency": {
+              "type": "once"
+            }
+          }
+        ],
+        "context": {
+          "key": "user-1"
+        },
+        "activation": {
+          "type": "page",
+          "url": "https://app.example.com/settings/billing?tab=1"
+        },
+        "now": 1803902400000
+      },
+      "expected": {
+        "guide": "a",
+        "auto": true,
+        "candidates": [
+          {
+            "key": "a",
+            "eligible": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "url glob misses",
+      "input": {
+        "guides": [
+          {
+            "key": "a",
+            "version": 1,
+            "type": "modal",
+            "name": "a",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page",
+              "url": "/settings/*"
+            },
+            "frequency": {
+              "type": "once"
+            }
+          }
+        ],
+        "context": {
+          "key": "user-1"
+        },
+        "activation": {
+          "type": "page",
+          "url": "/dashboard"
+        },
+        "now": 1803902400000
+      },
+      "expected": {
+        "guide": null,
+        "auto": false,
+        "candidates": [
+          {
+            "key": "a",
+            "eligible": false,
+            "reason": "TRIGGER"
+          }
+        ]
+      }
+    },
+    {
+      "name": "trailing slash ignored",
+      "input": {
+        "guides": [
+          {
+            "key": "a",
+            "version": 1,
+            "type": "modal",
+            "name": "a",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page",
+              "url": "/projects/"
+            },
+            "frequency": {
+              "type": "once"
+            }
+          }
+        ],
+        "context": {
+          "key": "user-1"
+        },
+        "activation": {
+          "type": "page",
+          "url": "/projects"
+        },
+        "now": 1803902400000
+      },
+      "expected": {
+        "guide": "a",
+        "auto": true,
+        "candidates": [
+          {
+            "key": "a",
+            "eligible": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "query only when pattern has one",
+      "input": {
+        "guides": [
+          {
+            "key": "a",
+            "version": 1,
+            "type": "modal",
+            "name": "a",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page",
+              "url": "/x?tab=*"
+            },
+            "frequency": {
+              "type": "once"
+            }
+          },
+          {
+            "key": "b",
+            "version": 1,
+            "type": "modal",
+            "name": "b",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page",
+              "url": "/x"
+            },
+            "frequency": {
+              "type": "once"
+            }
+          }
+        ],
+        "context": {
+          "key": "user-1"
+        },
+        "activation": {
+          "type": "page",
+          "url": "/x?tab=2"
+        },
+        "now": 1803902400000
+      },
+      "expected": {
+        "guide": "a",
+        "auto": true,
+        "candidates": [
+          {
+            "key": "a",
+            "eligible": true
+          },
+          {
+            "key": "b",
+            "eligible": true,
+            "reason": "LOWER_PRIORITY"
+          }
+        ]
+      }
+    },
+    {
+      "name": "full url pattern",
+      "input": {
+        "guides": [
+          {
+            "key": "a",
+            "version": 1,
+            "type": "modal",
+            "name": "a",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page",
+              "url": "https://app.example.com/*"
+            },
+            "frequency": {
+              "type": "once"
+            }
+          }
+        ],
+        "context": {
+          "key": "user-1"
+        },
+        "activation": {
+          "type": "page",
+          "url": "https://APP.example.com/home"
+        },
+        "now": 1803902400000
+      },
+      "expected": {
+        "guide": "a",
+        "auto": true,
+        "candidates": [
+          {
+            "key": "a",
+            "eligible": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "click trigger",
+      "input": {
+        "guides": [
+          {
+            "key": "a",
+            "version": 1,
+            "type": "modal",
+            "name": "a",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "click",
+              "selector": "#save"
+            },
+            "frequency": {
+              "type": "once"
+            }
+          }
+        ],
+        "context": {
+          "key": "user-1"
+        },
+        "activation": {
+          "type": "click",
+          "selector": "#save",
+          "url": "/"
+        },
+        "now": 1803902400000
+      },
+      "expected": {
+        "guide": "a",
+        "auto": true,
+        "candidates": [
+          {
+            "key": "a",
+            "eligible": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "element trigger with url",
+      "input": {
+        "guides": [
+          {
+            "key": "a",
+            "version": 1,
+            "type": "modal",
+            "name": "a",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "element",
+              "selector": "[data-rl-guide=nav]",
+              "url": "/home"
+            },
+            "frequency": {
+              "type": "once"
+            }
+          }
+        ],
+        "context": {
+          "key": "user-1"
+        },
+        "activation": {
+          "type": "element",
+          "selector": "[data-rl-guide=nav]",
+          "url": "/other"
+        },
+        "now": 1803902400000
+      },
+      "expected": {
+        "guide": null,
+        "auto": false,
+        "candidates": [
+          {
+            "key": "a",
+            "eligible": false,
+            "reason": "TRIGGER"
+          }
+        ]
+      }
+    },
+    {
+      "name": "event trigger",
+      "input": {
+        "guides": [
+          {
+            "key": "a",
+            "version": 1,
+            "type": "modal",
+            "name": "a",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "event",
+              "event": "export"
+            },
+            "frequency": {
+              "type": "once"
+            }
+          },
+          {
+            "key": "b",
+            "version": 1,
+            "type": "modal",
+            "name": "b",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "event",
+              "event": "import"
+            },
+            "frequency": {
+              "type": "once"
+            }
+          }
+        ],
+        "context": {
+          "key": "user-1"
+        },
+        "activation": {
+          "type": "event",
+          "event": "export"
+        },
+        "now": 1803902400000
+      },
+      "expected": {
+        "guide": "a",
+        "auto": true,
+        "candidates": [
+          {
+            "key": "a",
+            "eligible": true
+          },
+          {
+            "key": "b",
+            "eligible": false,
+            "reason": "TRIGGER"
+          }
+        ]
+      }
+    },
+    {
+      "name": "manual trigger never auto-starts",
+      "input": {
+        "guides": [
+          {
+            "key": "a",
+            "version": 1,
+            "type": "modal",
+            "name": "a",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "manual"
+            },
+            "frequency": {
+              "type": "once"
+            }
+          }
+        ],
+        "context": {
+          "key": "user-1"
+        },
+        "activation": {
+          "type": "page",
+          "url": "/"
+        },
+        "now": 1803902400000
+      },
+      "expected": {
+        "guide": null,
+        "auto": false,
+        "candidates": [
+          {
+            "key": "a",
+            "eligible": false,
+            "reason": "TRIGGER"
+          }
+        ]
+      }
+    },
+    {
+      "name": "manual activation picks only that guide, ignoring trigger and frequency",
+      "input": {
+        "guides": [
+          {
+            "key": "a",
+            "version": 1,
+            "type": "modal",
+            "name": "a",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "manual"
+            },
+            "frequency": {
+              "type": "once"
+            }
+          },
+          {
+            "key": "b",
+            "version": 1,
+            "type": "modal",
+            "name": "b",
+            "priority": 9,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page"
+            },
+            "frequency": {
+              "type": "once"
+            }
+          }
+        ],
+        "context": {
+          "key": "user-1"
+        },
+        "activation": {
+          "type": "manual",
+          "guide": "a"
+        },
+        "now": 1803902400000,
+        "states": {
+          "a": {
+            "shownCount": 3,
+            "completedAt": 1803902399999
+          }
+        }
+      },
+      "expected": {
+        "guide": "a",
+        "auto": false,
+        "candidates": [
+          {
+            "key": "b",
+            "eligible": false,
+            "reason": "NOT_REQUESTED"
+          },
+          {
+            "key": "a",
+            "eligible": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "priority wins, ties by key",
+      "input": {
+        "guides": [
+          {
+            "key": "c",
+            "version": 1,
+            "type": "modal",
+            "name": "c",
+            "priority": 1,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page"
+            },
+            "frequency": {
+              "type": "once"
+            }
+          },
+          {
+            "key": "b",
+            "version": 1,
+            "type": "modal",
+            "name": "b",
+            "priority": 5,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page"
+            },
+            "frequency": {
+              "type": "once"
+            }
+          },
+          {
+            "key": "a",
+            "version": 1,
+            "type": "modal",
+            "name": "a",
+            "priority": 5,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page"
+            },
+            "frequency": {
+              "type": "once"
+            }
+          }
+        ],
+        "context": {
+          "key": "user-1"
+        },
+        "activation": {
+          "type": "page",
+          "url": "/"
+        },
+        "now": 1803902400000
+      },
+      "expected": {
+        "guide": "a",
+        "auto": true,
+        "candidates": [
+          {
+            "key": "a",
+            "eligible": true
+          },
+          {
+            "key": "b",
+            "eligible": true,
+            "reason": "LOWER_PRIORITY"
+          },
+          {
+            "key": "c",
+            "eligible": true,
+            "reason": "LOWER_PRIORITY"
+          }
+        ]
+      }
+    },
+    {
+      "name": "schedule not started",
+      "input": {
+        "guides": [
+          {
+            "key": "a",
+            "version": 1,
+            "type": "modal",
+            "name": "a",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page"
+            },
+            "frequency": {
+              "type": "once"
+            },
+            "schedule": {
+              "start": "2027-03-01T09:00",
+              "timezone": "America/New_York"
+            }
+          }
+        ],
+        "context": {
+          "key": "user-1"
+        },
+        "activation": {
+          "type": "page",
+          "url": "/"
+        },
+        "now": 1803902400000
+      },
+      "expected": {
+        "guide": null,
+        "auto": false,
+        "candidates": [
+          {
+            "key": "a",
+            "eligible": false,
+            "reason": "SCHEDULE"
+          }
+        ]
+      }
+    },
+    {
+      "name": "schedule started in zone",
+      "input": {
+        "guides": [
+          {
+            "key": "a",
+            "version": 1,
+            "type": "modal",
+            "name": "a",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page"
+            },
+            "frequency": {
+              "type": "once"
+            },
+            "schedule": {
+              "start": "2027-03-01T06:00",
+              "timezone": "America/New_York"
+            }
+          }
+        ],
+        "context": {
+          "key": "user-1"
+        },
+        "activation": {
+          "type": "page",
+          "url": "/"
+        },
+        "now": 1803902400000
+      },
+      "expected": {
+        "guide": "a",
+        "auto": true,
+        "candidates": [
+          {
+            "key": "a",
+            "eligible": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "schedule ended",
+      "input": {
+        "guides": [
+          {
+            "key": "a",
+            "version": 1,
+            "type": "modal",
+            "name": "a",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page"
+            },
+            "frequency": {
+              "type": "once"
+            },
+            "schedule": {
+              "end": "2027-03-01T11:00Z"
+            }
+          }
+        ],
+        "context": {
+          "key": "user-1"
+        },
+        "activation": {
+          "type": "page",
+          "url": "/"
+        },
+        "now": 1803902400000
+      },
+      "expected": {
+        "guide": null,
+        "auto": false,
+        "candidates": [
+          {
+            "key": "a",
+            "eligible": false,
+            "reason": "SCHEDULE"
+          }
+        ]
+      }
+    },
+    {
+      "name": "audience rules: any rule matches",
+      "input": {
+        "guides": [
+          {
+            "key": "a",
+            "version": 1,
+            "type": "modal",
+            "name": "a",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page"
+            },
+            "frequency": {
+              "type": "once"
+            },
+            "audience": {
+              "rules": [
+                {
+                  "clauses": [
+                    {
+                      "attribute": "plan",
+                      "op": "in",
+                      "values": [
+                        "team"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "clauses": [
+                    {
+                      "attribute": "role",
+                      "op": "in",
+                      "values": [
+                        "admin"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "context": {
+          "key": "u",
+          "plan": "pro",
+          "role": "admin"
+        },
+        "activation": {
+          "type": "page",
+          "url": "/"
+        },
+        "now": 1803902400000
+      },
+      "expected": {
+        "guide": "a",
+        "auto": true,
+        "candidates": [
+          {
+            "key": "a",
+            "eligible": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "audience rules: no rule matches",
+      "input": {
+        "guides": [
+          {
+            "key": "a",
+            "version": 1,
+            "type": "modal",
+            "name": "a",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page"
+            },
+            "frequency": {
+              "type": "once"
+            },
+            "audience": {
+              "rules": [
+                {
+                  "clauses": [
+                    {
+                      "attribute": "plan",
+                      "op": "in",
+                      "values": [
+                        "team"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "context": {
+          "key": "u",
+          "plan": "pro"
+        },
+        "activation": {
+          "type": "page",
+          "url": "/"
+        },
+        "now": 1803902400000
+      },
+      "expected": {
+        "guide": null,
+        "auto": false,
+        "candidates": [
+          {
+            "key": "a",
+            "eligible": false,
+            "reason": "AUDIENCE"
+          }
+        ]
+      }
+    },
+    {
+      "name": "audience semver",
+      "input": {
+        "guides": [
+          {
+            "key": "a",
+            "version": 1,
+            "type": "modal",
+            "name": "a",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page"
+            },
+            "frequency": {
+              "type": "once"
+            },
+            "audience": {
+              "rules": [
+                {
+                  "clauses": [
+                    {
+                      "attribute": "appVersion",
+                      "op": "semverLt",
+                      "values": [
+                        "2.0.0"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "context": {
+          "key": "u",
+          "appVersion": "1.9.3"
+        },
+        "activation": {
+          "type": "page",
+          "url": "/"
+        },
+        "now": 1803902400000
+      },
+      "expected": {
+        "guide": "a",
+        "auto": true,
+        "candidates": [
+          {
+            "key": "a",
+            "eligible": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "percentage 50 for user-1",
+      "input": {
+        "guides": [
+          {
+            "key": "half",
+            "version": 1,
+            "type": "modal",
+            "name": "half",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page"
+            },
+            "frequency": {
+              "type": "once"
+            },
+            "audience": {
+              "percentage": 50
+            }
+          }
+        ],
+        "context": {
+          "key": "user-1"
+        },
+        "activation": {
+          "type": "page",
+          "url": "/"
+        },
+        "now": 1803902400000
+      },
+      "expected": {
+        "guide": "half",
+        "auto": true,
+        "candidates": [
+          {
+            "key": "half",
+            "eligible": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "percentage 50 for user-2",
+      "input": {
+        "guides": [
+          {
+            "key": "half",
+            "version": 1,
+            "type": "modal",
+            "name": "half",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page"
+            },
+            "frequency": {
+              "type": "once"
+            },
+            "audience": {
+              "percentage": 50
+            }
+          }
+        ],
+        "context": {
+          "key": "user-2"
+        },
+        "activation": {
+          "type": "page",
+          "url": "/"
+        },
+        "now": 1803902400000
+      },
+      "expected": {
+        "guide": "half",
+        "auto": true,
+        "candidates": [
+          {
+            "key": "half",
+            "eligible": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "percentage 50 for user-3",
+      "input": {
+        "guides": [
+          {
+            "key": "half",
+            "version": 1,
+            "type": "modal",
+            "name": "half",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page"
+            },
+            "frequency": {
+              "type": "once"
+            },
+            "audience": {
+              "percentage": 50
+            }
+          }
+        ],
+        "context": {
+          "key": "user-3"
+        },
+        "activation": {
+          "type": "page",
+          "url": "/"
+        },
+        "now": 1803902400000
+      },
+      "expected": {
+        "guide": null,
+        "auto": false,
+        "candidates": [
+          {
+            "key": "half",
+            "eligible": false,
+            "reason": "PERCENTAGE"
+          }
+        ]
+      }
+    },
+    {
+      "name": "percentage 50 for user-4",
+      "input": {
+        "guides": [
+          {
+            "key": "half",
+            "version": 1,
+            "type": "modal",
+            "name": "half",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page"
+            },
+            "frequency": {
+              "type": "once"
+            },
+            "audience": {
+              "percentage": 50
+            }
+          }
+        ],
+        "context": {
+          "key": "user-4"
+        },
+        "activation": {
+          "type": "page",
+          "url": "/"
+        },
+        "now": 1803902400000
+      },
+      "expected": {
+        "guide": null,
+        "auto": false,
+        "candidates": [
+          {
+            "key": "half",
+            "eligible": false,
+            "reason": "PERCENTAGE"
+          }
+        ]
+      }
+    },
+    {
+      "name": "percentage 50 for user-5",
+      "input": {
+        "guides": [
+          {
+            "key": "half",
+            "version": 1,
+            "type": "modal",
+            "name": "half",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page"
+            },
+            "frequency": {
+              "type": "once"
+            },
+            "audience": {
+              "percentage": 50
+            }
+          }
+        ],
+        "context": {
+          "key": "user-5"
+        },
+        "activation": {
+          "type": "page",
+          "url": "/"
+        },
+        "now": 1803902400000
+      },
+      "expected": {
+        "guide": null,
+        "auto": false,
+        "candidates": [
+          {
+            "key": "half",
+            "eligible": false,
+            "reason": "PERCENTAGE"
+          }
+        ]
+      }
+    },
+    {
+      "name": "percentage 50 for user-6",
+      "input": {
+        "guides": [
+          {
+            "key": "half",
+            "version": 1,
+            "type": "modal",
+            "name": "half",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page"
+            },
+            "frequency": {
+              "type": "once"
+            },
+            "audience": {
+              "percentage": 50
+            }
+          }
+        ],
+        "context": {
+          "key": "user-6"
+        },
+        "activation": {
+          "type": "page",
+          "url": "/"
+        },
+        "now": 1803902400000
+      },
+      "expected": {
+        "guide": "half",
+        "auto": true,
+        "candidates": [
+          {
+            "key": "half",
+            "eligible": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "percentage 50 for user-7",
+      "input": {
+        "guides": [
+          {
+            "key": "half",
+            "version": 1,
+            "type": "modal",
+            "name": "half",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page"
+            },
+            "frequency": {
+              "type": "once"
+            },
+            "audience": {
+              "percentage": 50
+            }
+          }
+        ],
+        "context": {
+          "key": "user-7"
+        },
+        "activation": {
+          "type": "page",
+          "url": "/"
+        },
+        "now": 1803902400000
+      },
+      "expected": {
+        "guide": "half",
+        "auto": true,
+        "candidates": [
+          {
+            "key": "half",
+            "eligible": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "percentage 50 for user-8",
+      "input": {
+        "guides": [
+          {
+            "key": "half",
+            "version": 1,
+            "type": "modal",
+            "name": "half",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page"
+            },
+            "frequency": {
+              "type": "once"
+            },
+            "audience": {
+              "percentage": 50
+            }
+          }
+        ],
+        "context": {
+          "key": "user-8"
+        },
+        "activation": {
+          "type": "page",
+          "url": "/"
+        },
+        "now": 1803902400000
+      },
+      "expected": {
+        "guide": "half",
+        "auto": true,
+        "candidates": [
+          {
+            "key": "half",
+            "eligible": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "flag gate truthy",
+      "input": {
+        "guides": [
+          {
+            "key": "a",
+            "version": 1,
+            "type": "modal",
+            "name": "a",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page"
+            },
+            "frequency": {
+              "type": "once"
+            },
+            "audience": {
+              "flag": {
+                "key": "new-ui"
+              }
+            }
+          }
+        ],
+        "context": {
+          "key": "user-1"
+        },
+        "activation": {
+          "type": "page",
+          "url": "/"
+        },
+        "now": 1803902400000,
+        "flags": {
+          "new-ui": {
+            "variation": "on",
+            "value": true
+          }
+        }
+      },
+      "expected": {
+        "guide": "a",
+        "auto": true,
+        "candidates": [
+          {
+            "key": "a",
+            "eligible": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "flag gate falsy",
+      "input": {
+        "guides": [
+          {
+            "key": "a",
+            "version": 1,
+            "type": "modal",
+            "name": "a",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page"
+            },
+            "frequency": {
+              "type": "once"
+            },
+            "audience": {
+              "flag": {
+                "key": "new-ui"
+              }
+            }
+          }
+        ],
+        "context": {
+          "key": "user-1"
+        },
+        "activation": {
+          "type": "page",
+          "url": "/"
+        },
+        "now": 1803902400000,
+        "flags": {
+          "new-ui": {
+            "variation": "off",
+            "value": false
+          }
+        }
+      },
+      "expected": {
+        "guide": null,
+        "auto": false,
+        "candidates": [
+          {
+            "key": "a",
+            "eligible": false,
+            "reason": "FLAG"
+          }
+        ]
+      }
+    },
+    {
+      "name": "flag gate variation",
+      "input": {
+        "guides": [
+          {
+            "key": "a",
+            "version": 1,
+            "type": "modal",
+            "name": "a",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page"
+            },
+            "frequency": {
+              "type": "once"
+            },
+            "audience": {
+              "flag": {
+                "key": "exp",
+                "variation": "b"
+              }
+            }
+          }
+        ],
+        "context": {
+          "key": "user-1"
+        },
+        "activation": {
+          "type": "page",
+          "url": "/"
+        },
+        "now": 1803902400000,
+        "flags": {
+          "exp": {
+            "variation": "a",
+            "value": "a"
+          }
+        }
+      },
+      "expected": {
+        "guide": null,
+        "auto": false,
+        "candidates": [
+          {
+            "key": "a",
+            "eligible": false,
+            "reason": "FLAG"
+          }
+        ]
+      }
+    },
+    {
+      "name": "flag gate missing flag",
+      "input": {
+        "guides": [
+          {
+            "key": "a",
+            "version": 1,
+            "type": "modal",
+            "name": "a",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page"
+            },
+            "frequency": {
+              "type": "once"
+            },
+            "audience": {
+              "flag": {
+                "key": "nope"
+              }
+            }
+          }
+        ],
+        "context": {
+          "key": "user-1"
+        },
+        "activation": {
+          "type": "page",
+          "url": "/"
+        },
+        "now": 1803902400000
+      },
+      "expected": {
+        "guide": null,
+        "auto": false,
+        "candidates": [
+          {
+            "key": "a",
+            "eligible": false,
+            "reason": "FLAG"
+          }
+        ]
+      }
+    },
+    {
+      "name": "once: already shown",
+      "input": {
+        "guides": [
+          {
+            "key": "a",
+            "version": 1,
+            "type": "modal",
+            "name": "a",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page"
+            },
+            "frequency": {
+              "type": "once"
+            }
+          }
+        ],
+        "context": {
+          "key": "user-1"
+        },
+        "activation": {
+          "type": "page",
+          "url": "/"
+        },
+        "now": 1803902400000,
+        "states": {
+          "a": {
+            "shownCount": 1,
+            "lastShownAt": 1803902399000
+          }
+        }
+      },
+      "expected": {
+        "guide": null,
+        "auto": false,
+        "candidates": [
+          {
+            "key": "a",
+            "eligible": false,
+            "reason": "FREQUENCY"
+          }
+        ]
+      }
+    },
+    {
+      "name": "until_dismissed: dismissed",
+      "input": {
+        "guides": [
+          {
+            "key": "a",
+            "version": 1,
+            "type": "modal",
+            "name": "a",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page"
+            },
+            "frequency": {
+              "type": "until_dismissed"
+            }
+          }
+        ],
+        "context": {
+          "key": "user-1"
+        },
+        "activation": {
+          "type": "page",
+          "url": "/"
+        },
+        "now": 1803902400000,
+        "states": {
+          "a": {
+            "shownCount": 1,
+            "dismissedAt": 1803902399000
+          }
+        }
+      },
+      "expected": {
+        "guide": null,
+        "auto": false,
+        "candidates": [
+          {
+            "key": "a",
+            "eligible": false,
+            "reason": "FREQUENCY"
+          }
+        ]
+      }
+    },
+    {
+      "name": "until_dismissed: shown, not dismissed",
+      "input": {
+        "guides": [
+          {
+            "key": "a",
+            "version": 1,
+            "type": "modal",
+            "name": "a",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page"
+            },
+            "frequency": {
+              "type": "until_dismissed"
+            }
+          }
+        ],
+        "context": {
+          "key": "user-1"
+        },
+        "activation": {
+          "type": "page",
+          "url": "/"
+        },
+        "now": 1803902400000,
+        "states": {
+          "a": {
+            "shownCount": 2
+          }
+        }
+      },
+      "expected": {
+        "guide": "a",
+        "auto": true,
+        "candidates": [
+          {
+            "key": "a",
+            "eligible": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "until_completed: dismissed still shows",
+      "input": {
+        "guides": [
+          {
+            "key": "a",
+            "version": 1,
+            "type": "modal",
+            "name": "a",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page"
+            },
+            "frequency": {
+              "type": "until_completed"
+            }
+          }
+        ],
+        "context": {
+          "key": "user-1"
+        },
+        "activation": {
+          "type": "page",
+          "url": "/"
+        },
+        "now": 1803902400000,
+        "states": {
+          "a": {
+            "dismissedAt": 1803902399999
+          }
+        }
+      },
+      "expected": {
+        "guide": "a",
+        "auto": true,
+        "candidates": [
+          {
+            "key": "a",
+            "eligible": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "until_completed: completed",
+      "input": {
+        "guides": [
+          {
+            "key": "a",
+            "version": 1,
+            "type": "modal",
+            "name": "a",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page"
+            },
+            "frequency": {
+              "type": "until_completed"
+            }
+          }
+        ],
+        "context": {
+          "key": "user-1"
+        },
+        "activation": {
+          "type": "page",
+          "url": "/"
+        },
+        "now": 1803902400000,
+        "states": {
+          "a": {
+            "completedAt": 1803902399999
+          }
+        }
+      },
+      "expected": {
+        "guide": null,
+        "auto": false,
+        "candidates": [
+          {
+            "key": "a",
+            "eligible": false,
+            "reason": "FREQUENCY"
+          }
+        ]
+      }
+    },
+    {
+      "name": "every_session: same session",
+      "input": {
+        "guides": [
+          {
+            "key": "a",
+            "version": 1,
+            "type": "modal",
+            "name": "a",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page"
+            },
+            "frequency": {
+              "type": "every_session"
+            }
+          }
+        ],
+        "context": {
+          "key": "user-1"
+        },
+        "activation": {
+          "type": "page",
+          "url": "/"
+        },
+        "now": 1803902400000,
+        "session": {
+          "id": "s1"
+        },
+        "states": {
+          "a": {
+            "lastSessionId": "s1",
+            "shownCount": 1
+          }
+        }
+      },
+      "expected": {
+        "guide": null,
+        "auto": false,
+        "candidates": [
+          {
+            "key": "a",
+            "eligible": false,
+            "reason": "FREQUENCY"
+          }
+        ]
+      }
+    },
+    {
+      "name": "every_session: new session",
+      "input": {
+        "guides": [
+          {
+            "key": "a",
+            "version": 1,
+            "type": "modal",
+            "name": "a",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page"
+            },
+            "frequency": {
+              "type": "every_session"
+            }
+          }
+        ],
+        "context": {
+          "key": "user-1"
+        },
+        "activation": {
+          "type": "page",
+          "url": "/"
+        },
+        "now": 1803902400000,
+        "session": {
+          "id": "s2"
+        },
+        "states": {
+          "a": {
+            "lastSessionId": "s1",
+            "shownCount": 1
+          }
+        }
+      },
+      "expected": {
+        "guide": "a",
+        "auto": true,
+        "candidates": [
+          {
+            "key": "a",
+            "eligible": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "every_n_days: too soon",
+      "input": {
+        "guides": [
+          {
+            "key": "a",
+            "version": 1,
+            "type": "modal",
+            "name": "a",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page"
+            },
+            "frequency": {
+              "type": "every_n_days",
+              "days": 7
+            }
+          }
+        ],
+        "context": {
+          "key": "user-1"
+        },
+        "activation": {
+          "type": "page",
+          "url": "/"
+        },
+        "now": 1803902400000,
+        "states": {
+          "a": {
+            "lastShownAt": 1803384000000
+          }
+        }
+      },
+      "expected": {
+        "guide": null,
+        "auto": false,
+        "candidates": [
+          {
+            "key": "a",
+            "eligible": false,
+            "reason": "FREQUENCY"
+          }
+        ]
+      }
+    },
+    {
+      "name": "every_n_days: due",
+      "input": {
+        "guides": [
+          {
+            "key": "a",
+            "version": 1,
+            "type": "modal",
+            "name": "a",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page"
+            },
+            "frequency": {
+              "type": "every_n_days",
+              "days": 7
+            }
+          }
+        ],
+        "context": {
+          "key": "user-1"
+        },
+        "activation": {
+          "type": "page",
+          "url": "/"
+        },
+        "now": 1803902400000,
+        "states": {
+          "a": {
+            "lastShownAt": 1803297600000
+          }
+        }
+      },
+      "expected": {
+        "guide": "a",
+        "auto": true,
+        "candidates": [
+          {
+            "key": "a",
+            "eligible": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "one guide on screen at a time",
+      "input": {
+        "guides": [
+          {
+            "key": "a",
+            "version": 1,
+            "type": "modal",
+            "name": "a",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page"
+            },
+            "frequency": {
+              "type": "once"
+            }
+          }
+        ],
+        "context": {
+          "key": "user-1"
+        },
+        "activation": {
+          "type": "page",
+          "url": "/"
+        },
+        "now": 1803902400000,
+        "showing": "other"
+      },
+      "expected": {
+        "guide": null,
+        "auto": false,
+        "candidates": [
+          {
+            "key": "a",
+            "eligible": false,
+            "reason": "SHOWING"
+          }
+        ]
+      }
+    },
+    {
+      "name": "manual replaces the guide on screen",
+      "input": {
+        "guides": [
+          {
+            "key": "a",
+            "version": 1,
+            "type": "modal",
+            "name": "a",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page"
+            },
+            "frequency": {
+              "type": "once"
+            }
+          }
+        ],
+        "context": {
+          "key": "user-1"
+        },
+        "activation": {
+          "type": "manual",
+          "guide": "a"
+        },
+        "now": 1803902400000,
+        "showing": "other"
+      },
+      "expected": {
+        "guide": "a",
+        "auto": false,
+        "candidates": [
+          {
+            "key": "a",
+            "eligible": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "throttle per session",
+      "input": {
+        "guides": [
+          {
+            "key": "a",
+            "version": 1,
+            "type": "modal",
+            "name": "a",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page"
+            },
+            "frequency": {
+              "type": "once"
+            }
+          },
+          {
+            "key": "urgent",
+            "version": 1,
+            "type": "modal",
+            "name": "urgent",
+            "priority": -1,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page"
+            },
+            "frequency": {
+              "type": "once"
+            },
+            "bypassThrottle": true
+          }
+        ],
+        "context": {
+          "key": "user-1"
+        },
+        "activation": {
+          "type": "page",
+          "url": "/"
+        },
+        "now": 1803902400000,
+        "session": {
+          "id": "s",
+          "autoShown": 1
+        },
+        "throttle": {
+          "maxAutoPerSession": 1
+        }
+      },
+      "expected": {
+        "guide": "urgent",
+        "auto": false,
+        "candidates": [
+          {
+            "key": "a",
+            "eligible": false,
+            "reason": "THROTTLED"
+          },
+          {
+            "key": "urgent",
+            "eligible": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "throttle minutes between",
+      "input": {
+        "guides": [
+          {
+            "key": "a",
+            "version": 1,
+            "type": "modal",
+            "name": "a",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page"
+            },
+            "frequency": {
+              "type": "once"
+            }
+          }
+        ],
+        "context": {
+          "key": "user-1"
+        },
+        "activation": {
+          "type": "page",
+          "url": "/"
+        },
+        "now": 1803902400000,
+        "session": {
+          "id": "s",
+          "lastAutoShownAt": 1803900600000
+        },
+        "throttle": {
+          "minMinutesBetween": 60
+        }
+      },
+      "expected": {
+        "guide": null,
+        "auto": false,
+        "candidates": [
+          {
+            "key": "a",
+            "eligible": false,
+            "reason": "THROTTLED"
+          }
+        ]
+      }
+    },
+    {
+      "name": "throttle minutes passed",
+      "input": {
+        "guides": [
+          {
+            "key": "a",
+            "version": 1,
+            "type": "modal",
+            "name": "a",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page"
+            },
+            "frequency": {
+              "type": "once"
+            }
+          }
+        ],
+        "context": {
+          "key": "user-1"
+        },
+        "activation": {
+          "type": "page",
+          "url": "/"
+        },
+        "now": 1803902400000,
+        "session": {
+          "id": "s",
+          "lastAutoShownAt": 1803898740000
+        },
+        "throttle": {
+          "minMinutesBetween": 60
+        }
+      },
+      "expected": {
+        "guide": "a",
+        "auto": true,
+        "candidates": [
+          {
+            "key": "a",
+            "eligible": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "manual ignores throttle",
+      "input": {
+        "guides": [
+          {
+            "key": "a",
+            "version": 1,
+            "type": "modal",
+            "name": "a",
+            "priority": 0,
+            "steps": [
+              {
+                "id": "s1",
+                "body": "Hi",
+                "buttons": []
+              }
+            ],
+            "trigger": {
+              "type": "page"
+            },
+            "frequency": {
+              "type": "once"
+            }
+          }
+        ],
+        "context": {
+          "key": "user-1"
+        },
+        "activation": {
+          "type": "manual",
+          "guide": "a"
+        },
+        "now": 1803902400000,
+        "session": {
+          "id": "s",
+          "autoShown": 5
+        },
+        "throttle": {
+          "maxAutoPerSession": 1
+        }
+      },
+      "expected": {
+        "guide": "a",
+        "auto": false,
+        "candidates": [
+          {
+            "key": "a",
+            "eligible": true
+          }
+        ]
+      }
+    }
+  ]
+}

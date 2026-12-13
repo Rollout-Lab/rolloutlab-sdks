@@ -4,7 +4,9 @@ import { Api, ApiError } from "./api.js";
 import { loadConfig, saveUserConfig } from "./config.js";
 import { ALL_TARGETS, initRepo, type AgentTarget } from "./init.js";
 import { runMcp } from "./mcp.js";
+import { VERSION } from "./tools.js";
 import { scanReport } from "./scan.js";
+import { detectProjects, detectSummary } from "./detect.js";
 import { browserLogin } from "./login.js";
 
 const HELP = `rolloutlab — feature flags, rollouts and experiments from your terminal (or your agent)
@@ -15,8 +17,10 @@ Setup
   login [--url <u>]                      Sign in through your browser (saves a CLI token and an agent token)
   login --token <t> [--url <u>]          Save an existing API token instead
   init --project <p> [--agents a,b]      Wire this repo for agents (${ALL_TARGETS.join(", ")})
+  detect [dir]                           Find the projects in this repo and the SDK each one needs (works offline)
   mcp                                    Run the MCP server over stdio (used by agents)
   whoami                                 Show actor, plan and usage
+  version                                Print the CLI version (also --version, -v)
 
 Flags
   flags ls [--q <text>] [--tag <t>]
@@ -30,7 +34,7 @@ Flags
   flags rollout <key> <percent|variation> [--env e] [--weights '{"control":50,"b":50}'] [--reason r]
   flags explain '{"key":"user-1","plan":"pro"}' [--env e]
   flags stale [--days 14]
-  flags archive <key>
+  flags archive <key> | flags restore <key>
   scan [dir]                             Find flag references in code; list unknown and unreferenced flags
 
 Experiments
@@ -42,6 +46,9 @@ Experiments
 Tokens & keys
   tokens ls                              API tokens (secrets are never shown again)
   tokens create <name> [--agent] [--days 90]
+  tokens create <name> --integration --project <p> --env <e,e> --actions toggle,rollout
+                [--tag t | --flags a,b] [--apply-protected] [--days 90]
+                                         For your own backend: only these flags, environments and actions
   tokens revoke <id>
   keys <env>                             Show an environment's SDK keys
   keys rotate <env> [--key server|client|both] [--grace-hours 24]
@@ -49,6 +56,16 @@ Tokens & keys
 Reports & settings
   insights                               Flag counts, age, tags, most/never served
   settings --require-reason true|false   Require a comment on every flag change
+  settings --production-banner true|false  Show the dashboard's production warning (admins)
+
+Your data
+  export [-o file]                       Download the org's data as JSON (owners and admins)
+  export --events [-o file]              Download raw SDK events as NDJSON, one event per line
+  export prompt                          Print the AI migration prompt that explains the export format
+  privacy lookup <contextKey>            What we hold for one end user of your app [--project p to limit]
+  privacy export <contextKey> [-o file]  Everything for that end user, as JSON
+  privacy erase <contextKey> [--keep-targeting] [--yes]
+                                         Erase it. Asks you to retype the key unless --yes
 
 Guardrails
   approvals                              List pending agent change requests
@@ -58,6 +75,10 @@ Guardrails
 Global: --project <p> --env <e> --url <u> --json
 Env:    ROLLOUTLAB_TOKEN ROLLOUTLAB_URL ROLLOUTLAB_PROJECT ROLLOUTLAB_ENVIRONMENT
 `;
+
+/** One line for what an integration token can do. */
+const scopeText = (s: any) =>
+  `${s.project}/${s.environments.join(",")}, ${s.flags ? s.flags.join(",") : s.tag ? `tag ${s.tag}` : "all flags"}, ${s.actions.join("+")}${s.protectedMode === "apply" ? ", applies to protected environments" : ""}`;
 
 async function main() {
   const { values: o, positionals: pos } = parseArgs({
@@ -83,17 +104,32 @@ async function main() {
       tags: { type: "string" },
       permanent: { type: "boolean" },
       "require-reason": { type: "string" },
+      "production-banner": { type: "string" },
       agent: { type: "boolean" },
+      integration: { type: "boolean" },
+      actions: { type: "string" },
+      flags: { type: "string" },
+      "apply-protected": { type: "boolean" },
       key: { type: "string" },
       "grace-hours": { type: "string" },
       json: { type: "boolean" },
+      output: { type: "string", short: "o" },
+      events: { type: "boolean" },
+      "keep-targeting": { type: "boolean" },
+      yes: { type: "boolean", short: "y" },
       help: { type: "boolean", short: "h" },
+      version: { type: "boolean", short: "v" },
     },
   });
   const [cmd, sub, ...rest] = pos;
+  if (o.version || cmd === "version") return void console.log(VERSION);
   if (!cmd || o.help || cmd === "help") return void console.log(HELP);
 
   if (cmd === "mcp") return runMcp();
+  if (cmd === "detect") {
+    const projects = detectProjects(sub ?? ".");
+    return void console.log(o.json ? JSON.stringify(projects, null, 2) : detectSummary(projects));
+  }
 
   const cfg = loadConfig({ url: o.url, token: o.token, project: o.project, environment: o.env });
   const api = new Api(cfg);
@@ -128,6 +164,7 @@ async function main() {
       const files = initRepo(process.cwd(), { project, environment: o.env, url: o.url, targets });
       console.log(`Configured Rollout Lab for project "${project}":\n${files.map((f) => `  ✓ ${f}`).join("\n")}`);
       console.log(`\nAgents read the token from ROLLOUTLAB_TOKEN or ~/.config/rolloutlab/config.json — nothing secret was written to the repo.`);
+      console.log(`\nNext, install the SDK for each project found here:\n${detectSummary(detectProjects(process.cwd()))}`);
       return;
     }
     case "whoami": {
@@ -196,6 +233,8 @@ async function main() {
         }
         case "archive":
           return out(await api.archiveFlag(need(rest[0], "flag key")));
+        case "restore":
+          return out(await api.restoreFlag(need(rest[0], "flag key")));
         case "history": {
           const h = await api.history(need(rest[0], "flag key"), o.limit ? Number(o.limit) : 30);
           return out(h, () => {
@@ -276,13 +315,28 @@ async function main() {
         return out(ts, () => {
           for (const t of ts) {
             const when = (n: number | null) => (n ? new Date(n).toISOString().slice(0, 10) : "never");
-            console.log(`${t.id.padEnd(16)} ${t.status.padEnd(8)} ${t.kind.padEnd(6)} ${t.prefix.padEnd(14)} ${t.name}  · last used ${when(t.lastUsedAt)}${t.expiresAt ? ` · expires ${when(t.expiresAt)}` : ""}`);
+            console.log(`${t.id.padEnd(16)} ${t.status.padEnd(8)} ${t.kind.padEnd(11)} ${t.prefix.padEnd(14)} ${t.name}  · last used ${when(t.lastUsedAt)}${t.expiresAt ? ` · expires ${when(t.expiresAt)}` : ""}${t.scope ? ` · ${scopeText(t.scope)}` : ""}`);
           }
         });
       }
       if (sub === "create") {
-        const r = await api.createToken(need(rest[0], "token name"), o.agent ? "agent" : "human", o.days ? Number(o.days) : undefined);
-        return out(r, () => console.log(`${r.kind} token "${r.name}" created${r.expiresAt ? `, expires ${new Date(r.expiresAt).toISOString().slice(0, 10)}` : ""}:\n\n  ${r.token}\n\nStore it now; it won't be shown again.`));
+        const name = need(rest[0], "token name");
+        const days = o.days ? Number(o.days) : undefined;
+        const list = (s: string) => s.split(",").map((x) => x.trim()).filter(Boolean);
+        if (o.integration && o.agent) throw new Error("use --integration or --agent, not both");
+        if (!o.integration && (o.actions !== undefined || o.flags !== undefined || o.tag !== undefined || o["apply-protected"])) throw new Error("--actions, --flags, --tag and --apply-protected need --integration");
+        // --env is spelled out on purpose: the default environment from config shouldn't decide what a token can change
+        const r = o.integration
+          ? await api.createToken(name, "integration", days, {
+              project: need(cfg.project, "--project"),
+              environments: list(need(o.env, "--env")),
+              actions: list(need(o.actions, "--actions (read, toggle, rollout)")),
+              ...(o.flags !== undefined ? { flags: list(o.flags) } : {}),
+              ...(o.tag !== undefined ? { tag: o.tag } : {}),
+              protectedMode: o["apply-protected"] ? "apply" : "change_request",
+            })
+          : await api.createToken(name, o.agent ? "agent" : "human", days);
+        return out(r, () => console.log(`${r.kind} token "${r.name}" created${r.expiresAt ? `, expires ${new Date(r.expiresAt).toISOString().slice(0, 10)}` : ""}${r.scope ? ` (${scopeText(r.scope)})` : ""}:\n\n  ${r.token}\n\nStore it now; it won't be shown again.`));
       }
       if (sub === "revoke") return out(await api.revokeToken(need(rest[0], "token id")), () => console.log(`Revoked ${rest[0]}.`));
       throw new Error(`unknown tokens command "${sub}"`);
@@ -311,9 +365,11 @@ async function main() {
       });
     }
     case "settings": {
-      const v = o["require-reason"];
-      if (v === undefined) return out(await api.getProject());
-      return out(await api.projectSettings({ requireReason: v === "true" }));
+      const patch: Record<string, boolean> = {};
+      if (o["require-reason"] !== undefined) patch.requireReason = o["require-reason"] === "true";
+      if (o["production-banner"] !== undefined) patch.productionBanner = o["production-banner"] === "true";
+      if (!Object.keys(patch).length) return out(await api.getProject());
+      return out(await api.projectSettings(patch));
     }
     case "approvals": {
       const crs = await api.changeRequests();
@@ -330,6 +386,71 @@ async function main() {
       return out(a, () => {
         for (const e of a) console.log(`${new Date(e.ts).toISOString().replace("T", " ").slice(0, 19)}  ${e.actor.padEnd(28)} ${e.action.padEnd(22)} ${e.target ?? ""}${e.detail?.reason ? `  — ${e.detail.reason}` : ""}`);
       });
+    }
+    case "export": {
+      if (sub === "prompt") return void process.stdout.write((await api.migrationPrompt()) + "\n");
+      if (sub) throw new Error(`unknown export command "${sub}" — try rolloutlab export, export --events or export prompt`);
+      if (o.events) {
+        const file = o.output ?? `rolloutlab-events-${new Date().toISOString().slice(0, 10)}.ndjson`;
+        const { createWriteStream } = await import("node:fs");
+        const w = createWriteStream(file);
+        let after: string | null | undefined, n = 0;
+        do {
+          const page = await api.exportEvents(after ?? undefined, 10_000);
+          for (const e of page.events) w.write(JSON.stringify(e) + "\n");
+          n += page.events.length;
+          after = page.next;
+        } while (after);
+        await new Promise<void>((ok, fail) => w.end((e?: Error | null) => (e ? fail(e) : ok())));
+        return console.error(`✓ ${n} events written to ${file}`);
+      }
+      const data = await api.exportOrg();
+      const { writeFileSync } = await import("node:fs");
+      const file = o.output ?? `rolloutlab-export-${data.org.key}-${new Date().toISOString().slice(0, 10)}.json`;
+      writeFileSync(file, JSON.stringify(data, null, 2) + "\n");
+      const flags = data.projects.reduce((s: number, p: any) => s + p.flags.length, 0);
+      return console.error(`✓ ${data.projects.length} projects and ${flags} flags written to ${file}. Give it to your AI tool with: rolloutlab export prompt`);
+    }
+    case "privacy": {
+      const key = need(rest[0], "context key");
+      switch (sub) {
+        case "lookup": {
+          const r = await api.privacyLookup(key, o.project);
+          return out(r, () => {
+            if (!r.found) return console.log(`Nothing stored for "${key}".`);
+            for (const e of r.events) console.log(`events      ${e.project}/${e.environment}  ${e.type} ×${e.count}  ${new Date(e.firstAt).toISOString().slice(0, 10)} → ${new Date(e.lastAt).toISOString().slice(0, 10)}`);
+            if (r.activeMonths.length) console.log(`active      ${[...new Set(r.activeMonths.map((m: any) => m.month))].join(", ")}`);
+            for (const g of r.guideStates) console.log(`guide state ${g.project}/${g.environment}  ${g.guide}`);
+            for (const t of r.targeting) console.log(`targeting   ${t.project}/${t.environment}  ${t.flag}  ${t.kind === "target" ? `individual target → ${t.variation}` : `rule ${t.rule}`}`);
+            if (r.history.auditEntries || r.history.changeRequests) console.log(`history     ${r.history.auditEntries} audit entries, ${r.history.changeRequests} change requests mention it`);
+          });
+        }
+        case "export": {
+          const r = await api.privacyExport(key, o.project);
+          if (!o.output) return console.log(JSON.stringify(r, null, 2));
+          const { writeFileSync } = await import("node:fs");
+          writeFileSync(o.output, JSON.stringify(r, null, 2) + "\n");
+          return console.error(`✓ written to ${o.output}`);
+        }
+        case "erase": {
+          if (!o.yes) {
+            if (!process.stdin.isTTY) throw new Error("erasing can't be undone: pass --yes to confirm when not running interactively");
+            const { createInterface } = await import("node:readline/promises");
+            const rl = createInterface({ input: process.stdin, output: process.stderr });
+            const typed = await rl.question(`This permanently erases everything stored for "${key}"${o.project ? ` in ${o.project}` : ""}. Type the context key to confirm: `);
+            rl.close();
+            if (typed !== key) throw new Error("the key didn't match; nothing was erased");
+          }
+          const r = await api.privacyErase(key, { removeFromTargeting: !o["keep-targeting"], project: o.project });
+          return out(r, () => {
+            console.log(`✓ Erased ${r.context}: ${r.events} events, ${r.guideStates} guide states, ${r.activeMonths} monthly activity rows, ${r.targeting} targeting entries, ${r.auditEntries} audit entries, ${r.changeRequests} change requests`);
+            for (const f of r.flagsChanged) console.log(`  removed from ${f.project}/${f.environment} ${f.flag}`);
+            console.log(r.note);
+          });
+        }
+        default:
+          throw new Error(`unknown privacy command "${sub ?? ""}" — use lookup, export or erase`);
+      }
     }
     default:
       throw new Error(`unknown command "${cmd}" — try rolloutlab --help`);

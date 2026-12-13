@@ -22,7 +22,10 @@ If no project is set, call `list_projects` and ask which one, or run `npx rollou
 
 ## 3. Wrap the code
 Keep the existing behaviour as the fallback path. Use the SDK already in the project; if none,
-add `@rolloutlab/js` (TypeScript/JavaScript). Server code uses a server key and local evaluation;
+call `detect_project` (or run `npx rolloutlab detect --json`) and install the SDK it recommends with the
+package manager it reports, in each project it lists. If that SDK isn't released yet, call the SDK API it
+points to instead of guessing a package name. Ask before touching a project you're unsure about.
+For TypeScript/JavaScript that's `@rolloutlab/js`. Server code uses a server key and local evaluation;
 browser/mobile code uses a client key.
 
 ```ts
@@ -34,6 +37,39 @@ if (flags.isEnabled("checkout.one-page", { key: user.id, plan: user.plan })) {
 }
 return renderClassicCheckout();
 ```
+
+**Flutter or Dart** (`pubspec.yaml` in the project): `flutter pub add rolloutlab` (or `dart pub add`).
+Flutter apps use a client key and a default context; Dart servers use a server key and pass a context per call.
+Wrap widgets that read flags in a `StreamBuilder` on `flags.changes` so they rebuild when targeting changes.
+
+```dart
+import 'package:rolloutlab/rolloutlab.dart';
+final flags = RolloutlabClient(sdkKey: 'rl_cli_…', context: {'key': userId});
+
+if (flags.isEnabled('checkout.one-page')) return const OnePageCheckout();
+return const ClassicCheckout();
+```
+
+Other reads: `boolVariation`, `stringVariation`, `numberVariation`, `jsonVariation`, `detail`. Docs: https://rolloutlab.dev/docs/flutter/
+
+**Go** (`go.mod` in the project): `go get rolloutlab.dev/go`. Create one client
+with a server key at startup, share it across goroutines, pass a context per call and `defer flags.Close()`.
+
+```go
+import rolloutlab "rolloutlab.dev/go"
+
+flags, err := rolloutlab.New(ctx, rolloutlab.Options{SDKKey: os.Getenv("ROLLOUTLAB_SERVER_KEY")})
+if err != nil { return err }
+defer flags.Close()
+
+user := rolloutlab.EvalContext{"key": u.ID, "plan": u.Plan}
+if flags.IsEnabled("checkout.one-page", user) { return renderOnePage(w, r) }
+return renderClassic(w, r)
+```
+
+Other reads: `Bool`, `String`, `Number`, `JSON`, `Detail`, and `rolloutlab.Variation[T]` for any type (decodes JSON
+flags into structs). In HTTP servers, store the context with `rolloutlab.NewContext` in middleware and read it with
+`rolloutlab.FromContext`. Docs: https://rolloutlab.dev/docs/go/
 
 Rules: read the flag once per request/render, pass a stable `key` (user or account id), and
 include attributes you might target on (plan, country, appVersion, email domain). Never put PII

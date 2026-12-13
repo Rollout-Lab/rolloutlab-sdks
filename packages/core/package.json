@@ -1,6 +1,6 @@
 {
   "name": "@rolloutlab/core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Rollout Lab evaluation engine and experiment statistics. Zero dependencies; runs in Node, browsers and edge runtimes.",
   "type": "module",
   "main": "dist/index.js",
@@ -12,7 +12,8 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "CHANGELOG.md"
   ],
   "license": "MIT",
   "scripts": {
@@ -33,5 +34,9 @@
   "sideEffects": false,
   "publishConfig": {
     "access": "public"
+  },
+  "bugs": {
+    "url": "https://rolloutlab.dev/support/",
+    "email": "support@rolloutlab.dev"
   }
 }
