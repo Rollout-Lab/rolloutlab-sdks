@@ -1,6 +1,6 @@
 ---
 name: rolloutlab-cleanup
-description: Remove stale Rollout Lab feature flags from the codebase. Use when the user asks to clean up flags, reduce flag debt, remove fully rolled-out flags, or when you notice a flag check for a feature that is already at 100%.
+description: "Remove stale Rollout Lab feature flags from the codebase. Use when the user asks to clean up flags, reduce flag debt, remove fully rolled-out flags, or when you notice a flag check for a feature that is already at 100%."
 ---
 
 # Cleaning up stale flags

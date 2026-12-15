@@ -1,6 +1,6 @@
 ---
 name: rolloutlab-flags
-description: Ship a code change behind a Rollout Lab feature flag and roll it out safely. Use when the user asks to put something behind a flag, do a gradual or percentage rollout, add a kill switch, target a feature to specific users, or when a change is risky enough that it should be reversible without a deploy.
+description: "Ship a code change behind a Rollout Lab feature flag and roll it out safely. Use when the user asks to put something behind a flag, do a gradual or percentage rollout, add a kill switch, target a feature to specific users, or when a change is risky enough that it should be reversible without a deploy."
 ---
 
 # Shipping behind a Rollout Lab flag
@@ -30,12 +30,13 @@ package manager it reports, in each project it lists. If that SDK isn't released
 points to instead of guessing a package name. If neither the tool nor the command is available, read the
 repo's manifest files (package.json, pubspec.yaml, pyproject.toml, go.mod, Gemfile, *.csproj…) and use the
 matching section below. Ask before touching a project you're unsure about.
-For TypeScript/JavaScript that's `@rolloutlab/js`. Server code uses a server key and local evaluation;
+Read the SDK key the way the app already loads secrets (its config, secret manager or environment); never
+hardcode a key or paste one into the chat. For TypeScript/JavaScript that's `@rolloutlab/js`. Server code uses a server key and local evaluation;
 browser/mobile code uses a client key.
 
 ```ts
 import { createClient } from "@rolloutlab/js";
-export const flags = createClient({ sdkKey: process.env.ROLLOUTLAB_SDK_KEY! });
+export const flags = createClient({ sdkKey }); // sdkKey from the app's secret config
 
 if (flags.isEnabled("checkout.one-page", { key: user.id, plan: user.plan })) {
   return renderOnePageCheckout();
@@ -62,7 +63,7 @@ In Rails, configure the shared client in `config/initializers/rolloutlab.rb`; it
 and flushes events at exit.
 
 ```ruby
-Rolloutlab.configure { |c| c.sdk_key = ENV.fetch("ROLLOUTLAB_SERVER_KEY") }
+Rolloutlab.configure { |c| c.sdk_key = server_key } # from the app's secret config
 
 if Rolloutlab.enabled?("checkout.one-page", context: { key: user.id.to_s, plan: user.plan })
   render :one_page
@@ -78,7 +79,7 @@ with a server key at startup, share it across goroutines, pass a context per cal
 ```go
 import rolloutlab "rolloutlab.dev/go"
 
-flags, err := rolloutlab.New(ctx, rolloutlab.Options{SDKKey: os.Getenv("ROLLOUTLAB_SERVER_KEY")})
+flags, err := rolloutlab.New(ctx, rolloutlab.Options{SDKKey: cfg.ServerKey})
 if err != nil { return err }
 defer flags.Close()
 
@@ -96,7 +97,7 @@ in `.env`); Symfony registers `RolloutLab\Symfony\RolloutLabBundle` and autowire
 
 ```php
 use RolloutLab\Client;
-$flags = new Client(getenv('ROLLOUTLAB_SERVER_KEY'));
+$flags = new Client($serverKey); // from the app's secret config
 
 if ($flags->isEnabled('checkout.one-page', ['key' => (string) $user->id, 'plan' => $user->plan])) {
     return renderOnePageCheckout();
@@ -112,7 +113,7 @@ use `AsyncRolloutlabClient` with `await flags.ready()` at startup and `await fla
 
 ```python
 from rolloutlab import RolloutlabClient
-flags = RolloutlabClient(os.environ["ROLLOUTLAB_SERVER_KEY"])
+flags = RolloutlabClient(settings.ROLLOUTLAB_SERVER_KEY)  # from the app's secret config
 
 if flags.is_enabled("checkout.one-page", {"key": user.id, "plan": user.plan}):
     return one_page_checkout()
@@ -152,11 +153,11 @@ return ClassicCheckout();
 Other reads: `Bool`, `String`, `Number`, `Json<T>`, `Variation<T>`, `Detail`. Docs: https://rolloutlab.dev/docs/dotnet/
 
 **Java or Kotlin server** (`build.gradle(.kts)` or `pom.xml`, not Android): add `dev.rolloutlab:rolloutlab-java`
-(Spring Boot: `dev.rolloutlab:rolloutlab-spring-boot-starter` plus `rolloutlab.sdk-key: ${ROLLOUTLAB_SERVER_KEY}`
+(Spring Boot: `dev.rolloutlab:rolloutlab-spring-boot-starter` plus a `rolloutlab.sdk-key` property
 in `application.yml`, then inject `RolloutlabClient`). Use a server key, one client per process, a context per call.
 
 ```java
-RolloutlabClient flags = new RolloutlabClient(System.getenv("ROLLOUTLAB_SERVER_KEY"));
+RolloutlabClient flags = new RolloutlabClient(serverKey); // from the app's secret config
 EvalContext ctx = EvalContext.builder(user.getId()).set("plan", user.getPlan()).build();
 if (flags.isEnabled("checkout.one-page", ctx)) return onePageCheckout();
 return classicCheckout();

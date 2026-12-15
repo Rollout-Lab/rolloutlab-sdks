@@ -1,7 +1,7 @@
 ---
 name: rollout
-description: Roll a Rollout Lab flag out to a percentage of users in one environment. Use when the user says roll out, ramp, go to N percent, or turn a flag on for everyone in an environment.
-argument-hint: <flag> <environment> <percent> [reason]
+description: "Roll a Rollout Lab flag out to a percentage of users in one environment. Use when the user says roll out, ramp, go to N percent, or turn a flag on for everyone in an environment."
+argument-hint: "<flag> <environment> <percent> [reason]"
 ---
 
 # Roll out a flag

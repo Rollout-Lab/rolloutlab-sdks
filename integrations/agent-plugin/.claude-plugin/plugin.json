@@ -1,6 +1,6 @@
 {
   "name": "rolloutlab",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Create feature flags, roll them out safely, flip kill switches, run A/B/n experiments and clean up stale flags without leaving your agent. Signs in with your Rollout Lab account; no token to copy.",
   "author": {
     "name": "Rollout Lab",
@@ -21,11 +21,5 @@
   "documentationUrl": "https://rolloutlab.dev/docs/agents/",
   "supportUrl": "https://rolloutlab.dev/support/",
   "privacyPolicyUrl": "https://rolloutlab.dev/legal/#privacy",
-  "termsOfServiceUrl": "https://rolloutlab.dev/legal/#terms",
-  "network": {
-    "hosts": [
-      "mcp.rolloutlab.dev",
-      "app.rolloutlab.dev"
-    ]
-  }
+  "termsOfServiceUrl": "https://rolloutlab.dev/legal/#terms"
 }

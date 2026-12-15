@@ -1,6 +1,6 @@
 ---
 name: connect
-description: Connect this agent and repo to Rollout Lab. Use when the Rollout Lab tools are missing or say "Not logged in", or when the user asks to set up Rollout Lab in this repo.
+description: "Connect this agent and repo to Rollout Lab. Use when the Rollout Lab tools are missing or say \"Not logged in\", or when the user asks to set up Rollout Lab in this repo."
 ---
 
 # Connect to Rollout Lab
