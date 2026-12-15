@@ -1,79 +1,49 @@
-# Rollout Lab agent plugin
+# Rollout Lab
 
-One plugin, two agents: works in **Claude Code** (`.claude-plugin/`) and **Grok Build** (`.grok-plugin/`).
-It bundles the Rollout Lab MCP server, skills and slash commands.
+Feature flags, percentage rollouts and A/B/n experiments that Claude can run for you. Ask Claude to put a
+change behind a flag and it creates the flag in Rollout Lab, wraps the code with your SDK, turns it on in
+development and proposes a safe production rollout. It can also flip a kill switch, explain why a user
+sees a variation, read experiment results and remove stale flags from your code.
 
-- **Claude Code** connects to the hosted server (`https://mcp.rolloutlab.dev/mcp`) and signs in from the
-  browser. Nothing to install, no token to copy. `plugin.json` declares it, and it replaces the
-  `rolloutlab` entry in `.mcp.json`.
-- **Grok Build** runs the local server from `.mcp.json` (`npx -y rolloutlab@latest mcp`). It uses the
-  agent token from `npx rolloutlab login`, or `ROLLOUTLAB_TOKEN` if set.
+## Set up
 
-## Commands (Claude Code)
+1. Add the plugin.
+2. Connect the **rolloutlab** connector and sign in with your Rollout Lab account. In Claude Code, run
+   `/mcp`, pick **rolloutlab** and choose **Authenticate**. There is no token to copy.
+3. Run `/rolloutlab:connect` in a repository to pick the project. It writes `.rolloutlab.json` with the
+   project and environment keys (never a token).
+
+Don't have an account? Sign up at [rolloutlab.dev](https://rolloutlab.dev).
+
+## Use it
+
+Ask in plain words, such as "put the new checkout behind a flag", or use a command:
 
 | Command | What it does |
 | --- | --- |
-| `/rolloutlab:connect` | Check sign-in, pick the project, write `.rolloutlab.json` |
-| `/rolloutlab:create-flag <key or idea> [--wrap]` | Create a flag (no duplicates), optionally wrap the code |
-| `/rolloutlab:rollout <flag> <env> <percent>` | Set a percentage rollout; handles change requests |
-| `/rolloutlab:kill-switch <flag> [env]` | Turn a flag off now |
-| `/rolloutlab:flags [search] [env]` | Show flags and where they're on |
-| `/rolloutlab:ship-behind-flag <change>` | Create, wrap, test, roll out |
-| `/rolloutlab:flag-cleanup` | Remove stale flags from the code, then archive them |
-| `/rolloutlab:experiment-report [key]` | Plain-language experiment verdict |
+| `/rolloutlab:create-flag <key or idea>` | Create a flag, checking for duplicates first |
+| `/rolloutlab:rollout <flag> <environment> <percent>` | Roll a flag out to a share of users |
+| `/rolloutlab:kill-switch <flag> [environment]` | Turn a flag off right now |
+| `/rolloutlab:flags [search]` | Show flags and where each one is on |
+| `/rolloutlab:ship-behind-flag <change>` | Create, wrap, test and roll out in one go |
+| `/rolloutlab:flag-cleanup` | Remove fully rolled-out flags from the code, then archive them |
+| `/rolloutlab:experiment-report [key]` | A plain-language verdict on an experiment |
 
-Claude also uses the skills on its own when you ask in plain words ("put this behind a flag").
+## Safety
 
-## Install (private for now)
+Claude signs in with an agent token that can't change protected environments (production by default) on
+its own. Those changes become change requests that a person approves in the dashboard. Your
+organization's agent policy (Settings > AI & agents) sets what agents may change, the largest rollout
+step they may take and a daily cap. Every change Claude makes is labeled in the audit log.
 
-The marketplace file is `.claude-plugin/marketplace.json` at the root of this repo. While the repo is
-private, install from a clone:
+## Data
 
-```
-/plugin marketplace add /path/to/rolloutlab
-/plugin install rolloutlab@rolloutlab
-```
+The plugin connects to the Rollout Lab server at `https://mcp.rolloutlab.dev/mcp` and sends only what a
+tool call needs: project, flag and experiment keys, descriptions, targeting rules, rollout settings,
+reasons for changes, and the evaluation context you ask it to explain (for example a user id and plan).
+It doesn't upload your source code. Sign-in happens in your browser at `app.rolloutlab.dev`. The plugin
+runs nothing on your computer and stores nothing itself besides `.rolloutlab.json`; Rollout Lab keeps your flags and audit log as
+described in the [privacy policy](https://rolloutlab.dev/legal/#privacy).
 
-Then run `/mcp`, pick **plugin:rolloutlab:rolloutlab**, choose **Authenticate** and click Allow in the
-browser. Run `/rolloutlab:connect` in each repo once. To try changes without installing:
-`claude --plugin-dir ./integrations/agent-plugin`. After editing, `/plugin marketplace update rolloutlab`
-and `/reload-plugins`, and check with `claude plugin validate ./integrations/agent-plugin --strict`.
-
-To use the test environment instead of prod, add the int server next to the plugin:
-`claude mcp add --transport http rolloutlab-int https://mcp-int.rolloutlab.dev/mcp`.
-
-**Claude desktop, claude.ai or Cowork:** run `scripts/package-claude-plugin.sh` to build
-`rolloutlab-claude-plugin.zip`, then **Customize > Plugins > Add > Upload plugin** and pick the zip.
-Connect **rolloutlab** on the plugin's **Connectors** tab. The zip's `.mcp.json` is the hosted server,
-because those apps read remote servers from there.
-
-The public docs keep this plugin "coming soon" with no install steps until it's listed (ROL-260).
-
-**Grok Build**
-```sh
-grok plugin install ./integrations/agent-plugin --trust   # from a clone
-```
-
-**Anything else with MCP** (Cursor, Codex, Windsurf, Zed, VS Code…) — run `npx rolloutlab init --project <key>`
-in your repo, or add this server by hand:
-
-```json
-{ "mcpServers": { "rolloutlab": { "command": "npx", "args": ["-y", "rolloutlab@latest", "mcp"] } } }
-```
-
-Grok Build and Codex use TOML:
-
-```toml
-[mcp_servers.rolloutlab]
-command = "npx"
-args = ["-y", "rolloutlab@latest", "mcp"]
-```
-
-## What the agent can do
-`detect_project` · `create_flag` · `set_rollout` · `toggle_flag` · `upsert_targeting_rule` · `explain_flag` ·
-`find_stale_flags` · `scan_code_references` · `archive_flag` · `restore_flag` · `create_experiment` ·
-`get_experiment_results` · `get_agent_policy` · `list_change_requests` · `get_audit_log` and more.
-
-Agent tokens can't change protected environments (production by default) directly. Those changes
-become change requests that a human approves, and every agent action is labeled in the audit log
-with the tool that made it (e.g. `mark-laptop via claude-code`).
+Docs: [rolloutlab.dev/docs/agents](https://rolloutlab.dev/docs/agents/) · Support:
+[rolloutlab.dev/support](https://rolloutlab.dev/support/)

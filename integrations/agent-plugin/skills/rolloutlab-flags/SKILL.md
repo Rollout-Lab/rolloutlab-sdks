@@ -11,7 +11,7 @@ You have the `rolloutlab` MCP tools. Prefer them over raw HTTP. If they are miss
 ## 1. Check the connection
 Call `whoami` once. If the tools are missing or it asks for sign-in, follow the connect skill: in
 Claude Code that's `/mcp` → rolloutlab → Authenticate (a browser sign-in). With the local server, it's
-`npx rolloutlab login` or `ROLLOUTLAB_TOKEN`. Never ask the user to paste a token into the chat or a file.
+`npx rolloutlab login`. Never ask the user to paste a token into the chat or a file.
 Use `project` from `.rolloutlab.json`. If there's none, call `list_projects` and ask which one, then
 write `.rolloutlab.json` (or run `npx rolloutlab init --project <key>`). The hosted server has no
 default project, so pass `project` on every call.
