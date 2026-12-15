@@ -92,8 +92,8 @@ Other reads: `Bool`, `String`, `Number`, `JSON`, `Detail`, and `rolloutlab.Varia
 flags into structs). In HTTP servers, store the context with `rolloutlab.NewContext` in middleware and read it with
 `rolloutlab.FromContext`. Docs: https://rolloutlab.dev/docs/go/
 **PHP** (`composer.json` in the project): `composer require rolloutlab/rolloutlab` (coming soon to Packagist).
-Use a server key and pass a context per read. Laravel auto-registers the `RolloutLab` facade (`ROLLOUTLAB_SERVER_KEY`
-in `.env`); Symfony registers `RolloutLab\Symfony\RolloutLabBundle` and autowires `RolloutLab\Client`.
+Use a server key and pass a context per read. Laravel auto-registers the `RolloutLab` facade (set the key as `sdk_key` in
+`config/rolloutlab.php`); Symfony registers `RolloutLab\Symfony\RolloutLabBundle` and autowires `RolloutLab\Client`.
 
 ```php
 use RolloutLab\Client;
@@ -113,7 +113,7 @@ use `AsyncRolloutlabClient` with `await flags.ready()` at startup and `await fla
 
 ```python
 from rolloutlab import RolloutlabClient
-flags = RolloutlabClient(settings.ROLLOUTLAB_SERVER_KEY)  # from the app's secret config
+flags = RolloutlabClient(server_key)  # from the app's secret config
 
 if flags.is_enabled("checkout.one-page", {"key": user.id, "plan": user.plan}):
     return one_page_checkout()
@@ -171,7 +171,7 @@ shutdown. Docs: https://rolloutlab.dev/docs/java/
 `SharedPreferencesFlagCache` and `bindToLifecycle(this)`. In Compose, collect `flags.state(key, fallback)`.
 
 ```kotlin
-val flags = RolloutlabClient(sdkKey = BuildConfig.ROLLOUTLAB_CLIENT_KEY, context = context(userId), cache = SharedPreferencesFlagCache(this))
+val flags = RolloutlabClient(sdkKey = clientKey, context = context(userId), cache = SharedPreferencesFlagCache(this))
 flags.bindToLifecycle(this)
 
 val onePage by flags.state("checkout.one-page", false).collectAsState()
@@ -185,7 +185,7 @@ Axum/Actix state) and pass a `Context` per call. Call `flags.close().await` on s
 
 ```rust
 use rolloutlab::{Client, Context};
-let flags = Client::builder(std::env::var("ROLLOUTLAB_SERVER_KEY")?).build()?;
+let flags = Client::builder(server_key).build()?; // from the app's secret config
 flags.ready().await;
 
 let user = Context::new(&user_id).with("plan", plan);
