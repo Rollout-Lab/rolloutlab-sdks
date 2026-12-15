@@ -1,7 +1,7 @@
 ---
 name: create-flag
-description: Create a Rollout Lab feature flag. Use when the user asks to add, make or create a flag, toggle or kill switch, or names a feature that should be behind a flag. Creates it in Rollout Lab and, when asked, wraps the code.
-argument-hint: <flag key or what it gates> [--wrap]
+description: "Create a Rollout Lab feature flag. Use when the user asks to add, make or create a flag, toggle or kill switch, or names a feature that should be behind a flag. Creates it in Rollout Lab and, when asked, wraps the code."
+argument-hint: "<flag key or what it gates> [--wrap]"
 ---
 
 # Create a flag

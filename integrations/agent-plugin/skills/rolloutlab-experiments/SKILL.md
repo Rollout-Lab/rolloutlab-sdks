@@ -1,6 +1,6 @@
 ---
 name: rolloutlab-experiments
-description: Design, run and read A/B/n and multivariate experiments with Rollout Lab. Use when the user wants to A/B test something, compare variants, measure the impact of a change on a metric, or asks how an experiment is doing.
+description: "Design, run and read A/B/n and multivariate experiments with Rollout Lab. Use when the user wants to A/B test something, compare variants, measure the impact of a change on a metric, or asks how an experiment is doing."
 ---
 
 # Running experiments

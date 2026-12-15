@@ -1,7 +1,7 @@
 ---
 name: kill-switch
-description: Turn a Rollout Lab flag off in one environment right now. Use when something is broken behind a flag, the user says kill, turn off, disable or roll back a flag.
-argument-hint: <flag> [environment] [reason]
+description: "Turn a Rollout Lab flag off in one environment right now. Use when something is broken behind a flag, the user says kill, turn off, disable or roll back a flag."
+argument-hint: "<flag> [environment] [reason]"
 ---
 
 # Kill switch

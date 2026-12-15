@@ -1,7 +1,7 @@
 ---
 name: flags
-description: Show the Rollout Lab flags in this project and where each one is on. Use when the user asks what flags exist, what's on in production, or for the state of one flag.
-argument-hint: [flag key or search] [environment]
+description: "Show the Rollout Lab flags in this project and where each one is on. Use when the user asks what flags exist, what's on in production, or for the state of one flag."
+argument-hint: "[flag key or search] [environment]"
 ---
 
 # Show flags
