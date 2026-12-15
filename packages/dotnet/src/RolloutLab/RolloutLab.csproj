@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>netstandard2.0;net8.0</TargetFrameworks>
+    <RootNamespace>RolloutLab</RootNamespace>
+    <PackageId>RolloutLab</PackageId>
+    <Description>Rollout Lab feature flags and experiments for .NET. Local evaluation for ASP.NET Core, worker services and other servers; remote evaluation for MAUI, Unity and desktop apps.</Description>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsTrimmable Condition="'$(TargetFramework)' == 'net8.0'">false</IsTrimmable>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+    <PackageReference Include="System.Text.Json" Version="8.0.5" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <InternalsVisibleTo Include="RolloutLab.Tests" />
+  </ItemGroup>
+</Project>

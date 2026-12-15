@@ -51,12 +51,13 @@ export function createMcpServer(baseCfg: Config, fetchImpl?: typeof fetch, opts:
       instructions: [
         "Rollout Lab manages feature flags, percentage rollouts and A/B/n experiments.",
         ...(opts.detect ? ["When adding Rollout Lab to a repo, call detect_project first and install the SDK it recommends with the package manager it reports; if the SDK isn't released, use the REST API it points to instead of inventing a package."] : []),
+        "Call get_agent_policy first: it says what this org lets agents do and where, and gives the team's instructions for agents. Follow them.",
         "Workflow for shipping a change behind a flag: create_flag (starts OFF everywhere) → wrap the code path with the SDK →",
         "set_rollout in development at 100% → int → production at 1/10/50/100%. Always include a short `reason`.",
-        "Production is usually protected: your changes there come back as pending change requests that a human approves. Tell the user the change-request id.",
+        "Production is usually protected: your changes there come back as pending change requests that a human approves. Tell the user the change-request id. Big rollout jumps can need approval too, and a 403 agent_policy or 429 agent_daily_cap means the org's settings don't allow the change: tell the user, don't retry.",
         "Use explain_flag to debug why a user sees a value. Use find_stale_flags + scan_code_references to clean up flags that are fully rolled out.",
         "Flag keys are lowercase kebab-case, optionally namespaced with dots: checkout.one-page.",
-        "Always pass a short `reason` with changes — some projects require it and reject changes without one.",
+        "Always pass a short `reason` with changes — projects can require one in some or all environments (often just protected ones like production) and reject changes there without one (422 reason_required).",
         ...(opts.remote
           ? ["This is the hosted server: there is no default project, so call list_projects first and pass `project`. scan_code_references isn't available here; search the code yourself for flag keys before archiving a flag. detect_project isn't either: read the repo's manifest files (package.json, pubspec.yaml, pyproject.toml, go.mod…) to pick the SDK."]
           : []),
@@ -366,6 +367,20 @@ export function createMcpServer(baseCfg: Config, fetchImpl?: typeof fetch, opts:
     "list_experiments",
     { description: "List experiments and their status.", inputSchema: { project }, annotations: { readOnlyHint: true } },
     wrap(async ({ project: p }: any) => ok(await api(p).experiments())),
+  );
+
+  server.registerTool(
+    "get_agent_policy",
+    {
+      description:
+        "Your org's AI & agents settings: what agents may do (create, archive, toggle, roll out, change targeting), in which environments, when a person must approve, the largest rollout step and daily change cap, and your team's instructions for agents. Call it before making changes and follow the instructions it returns.",
+      inputSchema: {},
+      annotations: { readOnlyHint: true },
+    },
+    wrap(async () => {
+      const r = await api().agentPolicy();
+      return ok({ policy: r.policy, changesLast24h: r.changesLast24h, environments: r.environments }, r.policy?.instructions ? `Your team's instructions for agents:\n${r.policy.instructions}` : undefined);
+    }),
   );
 
   server.registerTool(

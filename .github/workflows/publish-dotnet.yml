@@ -1,0 +1,41 @@
+# Publishes packages/dotnet to NuGet (RolloutLab and RolloutLab.Extensions.Hosting) when a dotnet-v* tag is pushed.
+# Uses nuget.org Trusted Publishing (GitHub OIDC), so no long-lived NuGet API key is stored in GitHub.
+#
+# Setup, once:
+#   1. nuget.org > your account > Trusted Publishing > Add policy: owner Rollout-Lab, repository rolloutlab-sdks,
+#      workflow file publish-dotnet.yml, environment nuget.
+#   2. In this repo: Settings > Environments > New environment "nuget" (add Mark as a required reviewer if wanted),
+#      and a repository variable NUGET_USER set to the nuget.org user name (not the email) that owns the policy.
+# Release: bump <Version> in packages/dotnet/Directory.Build.props and CHANGELOG.md, then push tag dotnet-vX.Y.Z.
+name: Publish .NET packages
+on:
+  push:
+    tags: ["dotnet-v[0-9]+.[0-9]+.[0-9]+*"]
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: nuget
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: packages/dotnet
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Check the tag matches the package version
+        run: |
+          version=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' Directory.Build.props)
+          [ "dotnet-v$version" = "$GITHUB_REF_NAME" ] || { echo "Tag $GITHUB_REF_NAME doesn't match Version $version" >&2; exit 1; }
+      - run: dotnet test
+      - run: dotnet pack -c Release -o "$RUNNER_TEMP/nupkgs"
+      - uses: NuGet/login@v1
+        id: login
+        with:
+          user: ${{ vars.NUGET_USER }}
+      - run: dotnet nuget push "$RUNNER_TEMP/nupkgs/*.nupkg" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate

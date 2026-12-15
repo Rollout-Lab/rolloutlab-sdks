@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rolloutlab"
+dynamic = ["version"]
+description = "Rollout Lab feature flags and experiments for Python: local evaluation for servers, sync and asyncio clients, no dependencies."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Rollout Lab" }]
+keywords = ["feature-flags", "feature-toggles", "ab-testing", "experimentation", "remote-config", "rollout"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Framework :: AsyncIO",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://rolloutlab.dev"
+Documentation = "https://rolloutlab.dev/docs/python/"
+Repository = "https://github.com/Rollout-Lab/rolloutlab-sdks/tree/main/packages/python"
+Issues = "https://github.com/Rollout-Lab/rolloutlab-sdks/issues"
+Changelog = "https://github.com/Rollout-Lab/rolloutlab-sdks/blob/main/packages/python/CHANGELOG.md"
+
+[tool.hatch.version]
+path = "src/rolloutlab/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rolloutlab"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/rolloutlab", "tests", "README.md", "CHANGELOG.md", "LICENSE", "pyproject.toml"]
+
+[tool.pyright]
+include = ["src"]
+pythonVersion = "3.9"
+typeCheckingMode = "standard"
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+ignore = ["SIM105", "UP006", "UP007", "UP035", "UP045", "SIM108"]

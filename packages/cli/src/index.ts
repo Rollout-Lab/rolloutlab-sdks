@@ -9,6 +9,13 @@ import { scanReport } from "./scan.js";
 import { detectProjects, detectSummary } from "./detect.js";
 import { browserLogin } from "./login.js";
 
+/** The API sends times in UTC; people read them in this machine's local time ("2026-12-12 09:41"). */
+function localStamp(ms: number, seconds = false): string {
+  const d = new Date(ms);
+  const p = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}${seconds ? ":" + p(d.getSeconds()) : ""}`;
+}
+
 const HELP = `rolloutlab — feature flags, rollouts and experiments from your terminal (or your agent)
 
 Usage: rolloutlab <command> [options]
@@ -55,7 +62,8 @@ Tokens & keys
 
 Reports & settings
   insights                               Flag counts, age, tags, most/never served
-  settings --require-reason true|false   Require a comment on every flag change
+  settings --require-reason true|false   Require a comment on flag changes
+  settings --require-reason-envs production,int|all  Which environments need a comment (default all)
   settings --production-banner true|false  Show the dashboard's production warning (admins)
 
 Your data
@@ -104,6 +112,7 @@ async function main() {
       tags: { type: "string" },
       permanent: { type: "boolean" },
       "require-reason": { type: "string" },
+      "require-reason-envs": { type: "string" },
       "production-banner": { type: "string" },
       agent: { type: "boolean" },
       integration: { type: "boolean" },
@@ -170,7 +179,7 @@ async function main() {
     case "whoami": {
       const [me, usage] = await Promise.all([api.me(), api.usage()]);
       return out({ ...me, usage }, () =>
-        console.log(`${me.actor.name} (${me.actor.kind}) · ${me.plan.name} plan · ${usage.monthlyActiveContexts.toLocaleString()} MAC this month${usage.includedMAC ? ` of ${usage.includedMAC.toLocaleString()}` : ""}`),
+        console.log(`${me.actor.name} (${me.actor.kind}) · ${me.plan.name} plan · ${usage.monthlyActiveContexts.toLocaleString()} monthly active users${usage.includedMAC ? ` of ${usage.includedMAC.toLocaleString()}` : ""}`),
       );
     }
     case "flags": {
@@ -240,7 +249,7 @@ async function main() {
           return out(h, () => {
             if (!h.length) return console.log("No changes yet.");
             for (const e of h) {
-              const when = new Date(e.at).toISOString().replace("T", " ").slice(0, 16);
+              const when = localStamp(e.at);
               const st = e.state ? ` → ${e.state.enabled ? "on" : "off"}${typeof e.state.serving === "string" ? ` (${e.state.serving})` : " (rollout)"}` : "";
               console.log(`${when}  ${e.actor.padEnd(24)} ${e.action.padEnd(20)} ${(e.environment ?? "").padEnd(12)}${st}${e.comment ? `  “${e.comment}”` : ""}`);
             }
@@ -365,8 +374,11 @@ async function main() {
       });
     }
     case "settings": {
-      const patch: Record<string, boolean> = {};
+      const patch: Record<string, unknown> = {};
       if (o["require-reason"] !== undefined) patch.requireReason = o["require-reason"] === "true";
+      // --require-reason-envs production,int  (or "all" for every environment)
+      const re = o["require-reason-envs"];
+      if (re !== undefined) patch.requireReasonEnvironments = String(re) === "all" ? null : String(re).split(",").map((k) => k.trim()).filter(Boolean);
       if (o["production-banner"] !== undefined) patch.productionBanner = o["production-banner"] === "true";
       if (!Object.keys(patch).length) return out(await api.getProject());
       return out(await api.projectSettings(patch));
@@ -384,7 +396,7 @@ async function main() {
     case "audit": {
       const a = await api.audit(o.limit ? Number(o.limit) : 20);
       return out(a, () => {
-        for (const e of a) console.log(`${new Date(e.ts).toISOString().replace("T", " ").slice(0, 19)}  ${e.actor.padEnd(28)} ${e.action.padEnd(22)} ${e.target ?? ""}${e.detail?.reason ? `  — ${e.detail.reason}` : ""}`);
+        for (const e of a) console.log(`${localStamp(e.ts, true)}  ${e.actor.padEnd(28)} ${e.action.padEnd(22)} ${e.target ?? ""}${e.detail?.reason ? `  — ${e.detail.reason}` : ""}`);
       });
     }
     case "export": {

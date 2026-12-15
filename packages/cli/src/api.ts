@@ -110,6 +110,10 @@ export class Api {
   transferOwnership = (userId: string) => this.req("POST", "/org/transfer", { userId });
   deleteOrg = (confirm: string) => this.req("POST", "/org/delete", { confirm });
   cancelOrgDeletion = () => this.req("POST", "/org/delete/cancel");
+  // AI & agents settings (ROL-94): what agents may do, where, and when a person approves. Owners and admins change it.
+  agentPolicy = () => this.req("GET", "/org/agent-policy");
+  setAgentPolicy = (patch: Record<string, unknown>) => this.req("PUT", "/org/agent-policy", patch);
+  resetAgentPolicy = () => this.req("DELETE", "/org/agent-policy");
   orgAudit = (limit = 50) => this.req("GET", `/org/audit?limit=${limit}`);
   // Data export (ROL-228): owners and admins, signed in or with a personal token.
   exportOrg = () => this.req("GET", "/org/export?download=0");

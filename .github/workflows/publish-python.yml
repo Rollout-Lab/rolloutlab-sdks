@@ -1,0 +1,51 @@
+# Publishes packages/python to PyPI when a python-v* tag is pushed, using PyPI trusted publishing
+# (GitHub OIDC, no PyPI token stored in GitHub).
+#
+# Setup, once: on pypi.org, Your projects > Publishing > Add a new pending publisher (or the project's
+# Settings > Publishing after the first manual upload): PyPI project "rolloutlab", owner Rollout-Lab,
+# repository rolloutlab-sdks, workflow publish-python.yml, environment "pypi". Then create the GitHub
+# Actions environment "pypi" in this repo's settings (add required reviewers to approve each release).
+#
+# Release: bump __version__ in packages/python/src/rolloutlab/_version.py and CHANGELOG.md, then push
+# tag python-vX.Y.Z. The job refuses to publish if the tag and the package version differ.
+#
+# Manual publish instead: cd packages/python && uv build && uv publish (asks for a PyPI token).
+name: Publish Python package
+on:
+  push:
+    tags: ["python-v[0-9]+.[0-9]+.[0-9]+*"]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/python
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.13"
+      - name: Tag matches the package version
+        run: |
+          version=$(python -c "import re; print(re.search(r'\"(.+)\"', open('src/rolloutlab/_version.py').read()).group(1))")
+          test "python-v$version" = "$GITHUB_REF_NAME" || { echo "Tag $GITHUB_REF_NAME != package version $version"; exit 1; }
+      - run: PYTHONPATH=src python -m unittest discover -s tests
+      - run: uv build && uvx twine check dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: packages/python/dist/
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
