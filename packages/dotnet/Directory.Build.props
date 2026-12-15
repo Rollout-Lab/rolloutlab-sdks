@@ -1,0 +1,23 @@
+<Project>
+  <!-- Shared by every project in packages/dotnet. Bump Version and CHANGELOG.md together. -->
+  <PropertyGroup>
+    <Version>0.1.0</Version>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Authors>Rollout Lab</Authors>
+    <Company>Rollout Lab</Company>
+    <Copyright>Copyright (c) 2026 Rollout Lab</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://rolloutlab.dev/docs/dotnet/</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Rollout-Lab/rolloutlab-sdks</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>feature-flags;feature-toggles;experiments;ab-testing;rollout;rolloutlab</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+</Project>

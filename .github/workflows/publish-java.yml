@@ -1,0 +1,42 @@
+# Publishes packages/java (dev.rolloutlab:rolloutlab-core, rolloutlab-java, rolloutlab-spring-boot-starter)
+# to Maven Central when a java-v* tag is pushed. See packages/java/RELEASING.md for the one-time setup:
+# the dev.rolloutlab namespace on central.sonatype.com, a Central Portal user token and a GPG key, stored as
+# the secrets below in the GitHub Actions environment "maven-central" (create it in this repo's settings).
+# The upload is validated, then waits on central.sonatype.com > Deployments for a person to click Publish.
+# Release: bump the version in every packages/java/**/pom.xml, RolloutlabClient.VERSION and CHANGELOG.md,
+# then push tag java-vX.Y.Z.
+name: Publish Java packages
+on:
+  push:
+    tags: ["java-v[0-9]+.[0-9]+.[0-9]+*"]
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: maven-central
+    defaults:
+      run:
+        working-directory: packages/java
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+          server-id: central
+          server-username: MAVEN_CENTRAL_USERNAME
+          server-password: MAVEN_CENTRAL_PASSWORD
+          gpg-private-key: ${{ secrets.MAVEN_GPG_PRIVATE_KEY }}
+          gpg-passphrase: MAVEN_GPG_PASSPHRASE
+      - name: Tag matches the pom version
+        run: |
+          version=$(mvn -q help:evaluate -Dexpression=project.version -DforceStdout)
+          test "java-v$version" = "$GITHUB_REF_NAME" || { echo "Tag $GITHUB_REF_NAME but pom says $version" >&2; exit 1; }
+      - name: Test, sign and upload to Maven Central
+        run: mvn -B -P release deploy
+        env:
+          MAVEN_CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          MAVEN_CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          MAVEN_GPG_PASSPHRASE: ${{ secrets.MAVEN_GPG_PASSPHRASE }}

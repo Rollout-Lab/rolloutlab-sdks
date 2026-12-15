@@ -2,10 +2,14 @@
   "mcpServers": {
     "rolloutlab": {
       "command": "npx",
-      "args": ["-y", "rolloutlab@latest", "mcp"],
+      "args": [
+        "-y",
+        "rolloutlab@latest",
+        "mcp"
+      ],
       "env": {
-        "ROLLOUTLAB_TOKEN": "${ROLLOUTLAB_TOKEN}",
-        "ROLLOUTLAB_URL": "${ROLLOUTLAB_URL:-https://api.rolloutlab.dev}"
+        "ROLLOUTLAB_TOKEN": "${ROLLOUTLAB_TOKEN:-}",
+        "ROLLOUTLAB_URL": "${ROLLOUTLAB_URL:-}"
       }
     }
   }

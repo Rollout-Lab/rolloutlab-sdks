@@ -1,10 +1,19 @@
 {
   "name": "rolloutlab",
-  "version": "0.1.0",
-  "description": "Feature flags, percentage rollouts and A/B/n experiments your agent can run end to end — create flags, wrap code, roll out safely, read experiment results and clean up stale flags.",
-  "author": { "name": "Rollout Lab", "url": "https://rolloutlab.dev" },
+  "version": "0.2.0",
+  "description": "Feature flags, percentage rollouts and A/B/n experiments your agent can run end to end \u2014 create flags, wrap code, roll out safely, read experiment results and clean up stale flags.",
+  "author": {
+    "name": "Rollout Lab",
+    "url": "https://rolloutlab.dev"
+  },
   "homepage": "https://rolloutlab.dev",
   "repository": "https://github.com/Rollout-Lab/rolloutlab-sdks",
   "license": "MIT",
-  "keywords": ["feature-flags", "rollouts", "experiments", "ab-testing", "mcp"]
+  "keywords": [
+    "feature-flags",
+    "rollouts",
+    "experiments",
+    "ab-testing",
+    "mcp"
+  ]
 }

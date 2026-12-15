@@ -1,0 +1,8037 @@
+{
+  "version": 1,
+  "hash": [
+    {
+      "input": "",
+      "hash32": 2872998923
+    },
+    {
+      "input": "a",
+      "hash32": 2448022055
+    },
+    {
+      "input": "abc",
+      "hash32": 1318545464
+    },
+    {
+      "input": "user-1",
+      "hash32": 987844803
+    },
+    {
+      "input": "flag:user-1",
+      "hash32": 2852156757
+    },
+    {
+      "input": "checkout.one-page:user-8812",
+      "hash32": 892138343
+    },
+    {
+      "input": "seed:42",
+      "hash32": 1931514775
+    },
+    {
+      "input": "é",
+      "hash32": 2705881783
+    },
+    {
+      "input": "café",
+      "hash32": 4165109605
+    },
+    {
+      "input": "über",
+      "hash32": 2640914084
+    },
+    {
+      "input": "Ünïcödé",
+      "hash32": 1332103685
+    },
+    {
+      "input": "中文",
+      "hash32": 4152092024
+    },
+    {
+      "input": "日本語のキー",
+      "hash32": 451682705
+    },
+    {
+      "input": "한국어",
+      "hash32": 1277002913
+    },
+    {
+      "input": "😀",
+      "hash32": 2916093958
+    },
+    {
+      "input": "a😀b",
+      "hash32": 2191650836
+    },
+    {
+      "input": "👍🏽",
+      "hash32": 2981610895
+    },
+    {
+      "input": "𝄞",
+      "hash32": 763714609
+    },
+    {
+      "input": "\u0000",
+      "hash32": 414626237
+    },
+    {
+      "input": "￿",
+      "hash32": 3264786504
+    },
+    {
+      "input": "line\nbreak",
+      "hash32": 3559681120
+    },
+    {
+      "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "hash32": 1193176717
+    }
+  ],
+  "bucket": [
+    {
+      "seed": "flag",
+      "value": "user-1",
+      "bucket": 0.6640694935340434
+    },
+    {
+      "seed": "flag",
+      "value": "user-2",
+      "bucket": 0.6646636943332851
+    },
+    {
+      "seed": "flag",
+      "value": "café",
+      "bucket": 0.10153791913762689
+    },
+    {
+      "seed": "flag",
+      "value": "😀",
+      "bucket": 0.25716870464384556
+    },
+    {
+      "seed": "flag",
+      "value": "",
+      "bucket": 0.4448561065364629
+    },
+    {
+      "seed": "flag",
+      "value": "12345",
+      "bucket": 0.07035696529783309
+    },
+    {
+      "seed": "checkout.one-page",
+      "value": "user-1",
+      "bucket": 0.24830206530168653
+    },
+    {
+      "seed": "checkout.one-page",
+      "value": "user-2",
+      "bucket": 0.8057604490313679
+    },
+    {
+      "seed": "checkout.one-page",
+      "value": "café",
+      "bucket": 0.40655693924054503
+    },
+    {
+      "seed": "checkout.one-page",
+      "value": "😀",
+      "bucket": 0.41200164007022977
+    },
+    {
+      "seed": "checkout.one-page",
+      "value": "",
+      "bucket": 0.5305751913692802
+    },
+    {
+      "seed": "checkout.one-page",
+      "value": "12345",
+      "bucket": 0.26599243585951626
+    },
+    {
+      "seed": "é-seed",
+      "value": "user-1",
+      "bucket": 0.18927213014103472
+    },
+    {
+      "seed": "é-seed",
+      "value": "user-2",
+      "bucket": 0.2869393485598266
+    },
+    {
+      "seed": "é-seed",
+      "value": "café",
+      "bucket": 0.6705017667263746
+    },
+    {
+      "seed": "é-seed",
+      "value": "😀",
+      "bucket": 0.9487707258667797
+    },
+    {
+      "seed": "é-seed",
+      "value": "",
+      "bucket": 0.06536894664168358
+    },
+    {
+      "seed": "é-seed",
+      "value": "12345",
+      "bucket": 0.41393569321371615
+    },
+    {
+      "seed": "",
+      "value": "user-1",
+      "bucket": 0.11350889969617128
+    },
+    {
+      "seed": "",
+      "value": "user-2",
+      "bucket": 0.6202960985247046
+    },
+    {
+      "seed": "",
+      "value": "café",
+      "bucket": 0.1748020271770656
+    },
+    {
+      "seed": "",
+      "value": "😀",
+      "bucket": 0.7562039799522609
+    },
+    {
+      "seed": "",
+      "value": "",
+      "bucket": 0.6524143973365426
+    },
+    {
+      "seed": "",
+      "value": "12345",
+      "bucket": 0.07808827958069742
+    }
+  ],
+  "evaluations": [
+    {
+      "name": "missing flag",
+      "flag": null,
+      "context": {
+        "key": "u1"
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": null,
+        "reason": {
+          "kind": "ERROR",
+          "errorKind": "FLAG_NOT_FOUND"
+        }
+      }
+    },
+    {
+      "name": "disabled flag serves offVariation",
+      "flag": {
+        "key": "f",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": false,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "on"
+          },
+          "version": 1
+        }
+      },
+      "context": {
+        "key": "u1"
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "OFF"
+        }
+      }
+    },
+    {
+      "name": "enabled flag falls through",
+      "flag": {
+        "key": "f",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "on"
+          },
+          "version": 1
+        }
+      },
+      "context": {
+        "key": "u1"
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "target match",
+      "flag": {
+        "key": "f",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "targets": {
+            "on": [
+              "vip",
+              "u2"
+            ]
+          }
+        }
+      },
+      "context": {
+        "key": "u2"
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "TARGET_MATCH"
+        }
+      }
+    },
+    {
+      "name": "target miss falls through",
+      "flag": {
+        "key": "f",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "targets": {
+            "on": [
+              "vip"
+            ]
+          }
+        }
+      },
+      "context": {
+        "key": "u3"
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "targets beat rules",
+      "flag": {
+        "key": "f",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "targets": {
+            "off": [
+              "vip"
+            ]
+          },
+          "rules": [
+            {
+              "id": "all",
+              "clauses": [
+                {
+                  "attribute": "key",
+                  "op": "exists",
+                  "values": []
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "vip"
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "TARGET_MATCH"
+        }
+      }
+    },
+    {
+      "name": "first target variation wins",
+      "flag": {
+        "key": "f",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "targets": {
+            "on": [
+              "dup"
+            ],
+            "off": [
+              "dup"
+            ]
+          }
+        }
+      },
+      "context": {
+        "key": "dup"
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "TARGET_MATCH"
+        }
+      }
+    },
+    {
+      "name": "integer-like target keys are visited first (JS object order)",
+      "flag": {
+        "key": "f",
+        "kind": "number",
+        "variations": [
+          {
+            "key": "x",
+            "value": 0
+          },
+          {
+            "key": "2",
+            "value": 2
+          },
+          {
+            "key": "1",
+            "value": 1
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "x",
+          "targets": {
+            "1": [
+              "k"
+            ],
+            "2": [
+              "k"
+            ],
+            "x": [
+              "k"
+            ]
+          },
+          "fallthrough": {
+            "variation": "x"
+          }
+        }
+      },
+      "context": {
+        "key": "k"
+      },
+      "fallback": 0,
+      "expected": {
+        "value": 1,
+        "variation": "1",
+        "reason": {
+          "kind": "TARGET_MATCH"
+        }
+      }
+    },
+    {
+      "name": "rule order: first matching rule wins",
+      "flag": {
+        "key": "f",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "first",
+              "clauses": [
+                {
+                  "attribute": "plan",
+                  "op": "in",
+                  "values": [
+                    "pro"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            },
+            {
+              "id": "second",
+              "clauses": [
+                {
+                  "attribute": "plan",
+                  "op": "in",
+                  "values": [
+                    "pro"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "off"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u1",
+        "plan": "pro"
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "first",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "rule: all clauses must match (one fails)",
+      "flag": {
+        "key": "f",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "and",
+              "clauses": [
+                {
+                  "attribute": "plan",
+                  "op": "in",
+                  "values": [
+                    "pro"
+                  ]
+                },
+                {
+                  "attribute": "country",
+                  "op": "in",
+                  "values": [
+                    "DE"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u1",
+        "plan": "pro",
+        "country": "US"
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "rule: all clauses match",
+      "flag": {
+        "key": "f",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "and",
+              "clauses": [
+                {
+                  "attribute": "plan",
+                  "op": "in",
+                  "values": [
+                    "pro"
+                  ]
+                },
+                {
+                  "attribute": "country",
+                  "op": "in",
+                  "values": [
+                    "DE"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u1",
+        "plan": "pro",
+        "country": "DE"
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "and",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "rule with no clauses matches everyone",
+      "flag": {
+        "key": "f",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "empty",
+              "clauses": [],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u1"
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "empty",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "malformed: unknown offVariation",
+      "flag": {
+        "key": "f",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": false,
+          "offVariation": "nope",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1
+        }
+      },
+      "context": {
+        "key": "u1"
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": null,
+        "reason": {
+          "kind": "ERROR",
+          "errorKind": "MALFORMED_FLAG"
+        }
+      }
+    },
+    {
+      "name": "malformed: unknown fallthrough variation",
+      "flag": {
+        "key": "f",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "nope"
+          },
+          "version": 1
+        }
+      },
+      "context": {
+        "key": "u1"
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": null,
+        "reason": {
+          "kind": "ERROR",
+          "errorKind": "MALFORMED_FLAG"
+        }
+      }
+    },
+    {
+      "name": "malformed: unknown target variation",
+      "flag": {
+        "key": "f",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "targets": {
+            "nope": [
+              "u1"
+            ]
+          }
+        }
+      },
+      "context": {
+        "key": "u1"
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": null,
+        "reason": {
+          "kind": "ERROR",
+          "errorKind": "MALFORMED_FLAG"
+        }
+      }
+    },
+    {
+      "name": "malformed: rollout weights sum to zero",
+      "flag": {
+        "key": "f",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "rollout": [
+              {
+                "variation": "on",
+                "weight": 0
+              }
+            ]
+          },
+          "version": 1
+        }
+      },
+      "context": {
+        "key": "u1"
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": null,
+        "reason": {
+          "kind": "ERROR",
+          "errorKind": "MALFORMED_FLAG"
+        }
+      }
+    },
+    {
+      "name": "malformed: negative weights only",
+      "flag": {
+        "key": "f",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "rollout": [
+              {
+                "variation": "on",
+                "weight": -5
+              },
+              {
+                "variation": "off",
+                "weight": -1
+              }
+            ]
+          },
+          "version": 1
+        }
+      },
+      "context": {
+        "key": "u1"
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": null,
+        "reason": {
+          "kind": "ERROR",
+          "errorKind": "MALFORMED_FLAG"
+        }
+      }
+    },
+    {
+      "name": "fallback is returned for malformed flags",
+      "flag": {
+        "key": "f",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "nope"
+          },
+          "version": 1
+        }
+      },
+      "context": {
+        "key": "u1"
+      },
+      "fallback": "fb",
+      "expected": {
+        "value": "fb",
+        "variation": null,
+        "reason": {
+          "kind": "ERROR",
+          "errorKind": "MALFORMED_FLAG"
+        }
+      }
+    },
+    {
+      "name": "json value",
+      "flag": {
+        "key": "cfg",
+        "kind": "json",
+        "variations": [
+          {
+            "key": "small",
+            "value": {
+              "limit": 10,
+              "tags": [
+                "a"
+              ]
+            }
+          },
+          {
+            "key": "big",
+            "value": {
+              "limit": 100,
+              "nested": {
+                "deep": true
+              }
+            }
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "small",
+          "fallthrough": {
+            "variation": "big"
+          }
+        }
+      },
+      "context": {
+        "key": "u1"
+      },
+      "fallback": {},
+      "expected": {
+        "value": {
+          "limit": 100,
+          "nested": {
+            "deep": true
+          }
+        },
+        "variation": "big",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "number value",
+      "flag": {
+        "key": "n",
+        "kind": "number",
+        "variations": [
+          {
+            "key": "low",
+            "value": 1.5
+          },
+          {
+            "key": "high",
+            "value": 42
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "low",
+          "fallthrough": {
+            "variation": "high"
+          },
+          "version": 7
+        }
+      },
+      "context": {
+        "key": "u1"
+      },
+      "fallback": 0,
+      "expected": {
+        "value": 42,
+        "variation": "high",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "null value variation",
+      "flag": {
+        "key": "n",
+        "kind": "json",
+        "variations": [
+          {
+            "key": "none",
+            "value": null
+          },
+          {
+            "key": "some",
+            "value": [
+              1,
+              2
+            ]
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "none",
+          "fallthrough": {
+            "variation": "none"
+          }
+        }
+      },
+      "context": {
+        "key": "u1"
+      },
+      "fallback": null,
+      "expected": {
+        "value": null,
+        "variation": "none",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op in string #1",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "plan",
+                  "op": "in",
+                  "values": [
+                    "pro",
+                    "team"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "plan": "pro"
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op in string #2",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "plan",
+                  "op": "in",
+                  "values": [
+                    "pro",
+                    "team"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "plan": "free"
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op in string #3",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "plan",
+                  "op": "in",
+                  "values": [
+                    "pro",
+                    "team"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u"
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op in string #4",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "plan",
+                  "op": "in",
+                  "values": [
+                    "pro",
+                    "team"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "plan": null
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op in coerces numbers and strings #1",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "age",
+                  "op": "in",
+                  "values": [
+                    "30",
+                    40
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "age": 30
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op in coerces numbers and strings #2",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "age",
+                  "op": "in",
+                  "values": [
+                    "30",
+                    40
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "age": "40"
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op in coerces numbers and strings #3",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "age",
+                  "op": "in",
+                  "values": [
+                    "30",
+                    40
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "age": 30
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op in coerces numbers and strings #4",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "age",
+                  "op": "in",
+                  "values": [
+                    "30",
+                    40
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "age": 31
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op in coerces numbers and strings #5",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "age",
+                  "op": "in",
+                  "values": [
+                    "30",
+                    40
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "age": true
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op in booleans #1",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "beta",
+                  "op": "in",
+                  "values": [
+                    true
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "beta": true
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op in booleans #2",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "beta",
+                  "op": "in",
+                  "values": [
+                    true
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "beta": "true"
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op in booleans #3",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "beta",
+                  "op": "in",
+                  "values": [
+                    true
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "beta": false
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op in null matches 'null' #1",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "x",
+                  "op": "in",
+                  "values": [
+                    "null"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "x": null
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op in null matches 'null' #2",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "x",
+                  "op": "in",
+                  "values": [
+                    "null"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u"
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op in on key #1",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "key",
+                  "op": "in",
+                  "values": [
+                    "u-1"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u-1"
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op in on key #2",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "key",
+                  "op": "in",
+                  "values": [
+                    "u-1"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u-2"
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op notIn #1",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "country",
+                  "op": "notIn",
+                  "values": [
+                    "US",
+                    "CA"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "country": "DE"
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op notIn #2",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "country",
+                  "op": "notIn",
+                  "values": [
+                    "US",
+                    "CA"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "country": "US"
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op notIn #3",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "country",
+                  "op": "notIn",
+                  "values": [
+                    "US",
+                    "CA"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u"
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op notIn #4",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "country",
+                  "op": "notIn",
+                  "values": [
+                    "US",
+                    "CA"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "country": null
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op notIn with arrays needs every element out #1",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "groups",
+                  "op": "notIn",
+                  "values": [
+                    "admin"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "groups": [
+          "a",
+          "b"
+        ]
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op notIn with arrays needs every element out #2",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "groups",
+                  "op": "notIn",
+                  "values": [
+                    "admin"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "groups": [
+          "a",
+          "admin"
+        ]
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op notIn with arrays needs every element out #3",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "groups",
+                  "op": "notIn",
+                  "values": [
+                    "admin"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "groups": []
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op notIn with empty values #1",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "x",
+                  "op": "notIn",
+                  "values": []
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "x": "a"
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op contains #1",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "email",
+                  "op": "contains",
+                  "values": [
+                    "@acme."
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "email": "a@acme.com"
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op contains #2",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "email",
+                  "op": "contains",
+                  "values": [
+                    "@acme."
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "email": "a@other.com"
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op contains #3",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "email",
+                  "op": "contains",
+                  "values": [
+                    "@acme."
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "email": 5
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op contains with number value #1",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "s",
+                  "op": "contains",
+                  "values": [
+                    12
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "s": "a12b"
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op startsWith #1",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "email",
+                  "op": "startsWith",
+                  "values": [
+                    "admin"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "email": "admin@x.io"
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op startsWith #2",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "email",
+                  "op": "startsWith",
+                  "values": [
+                    "admin"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "email": "user@x.io"
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op endsWith #1",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "email",
+                  "op": "endsWith",
+                  "values": [
+                    "@company.com",
+                    "@corp.com"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "email": "me@corp.com"
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op endsWith #2",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "email",
+                  "op": "endsWith",
+                  "values": [
+                    "@company.com",
+                    "@corp.com"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "email": "me@gmail.com"
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op endsWith #3",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "email",
+                  "op": "endsWith",
+                  "values": [
+                    "@company.com",
+                    "@corp.com"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "email": [
+          "x@gmail.com",
+          "y@company.com"
+        ]
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op endsWith non-ASCII #1",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "name",
+                  "op": "endsWith",
+                  "values": [
+                    "é"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "name": "café"
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op endsWith non-ASCII #2",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "name",
+                  "op": "endsWith",
+                  "values": [
+                    "é"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "name": "cafe"
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op matches #1",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "email",
+                  "op": "matches",
+                  "values": [
+                    "^[a-z]+@(acme|corp)\\.com$"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "email": "bob@acme.com"
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op matches #2",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "email",
+                  "op": "matches",
+                  "values": [
+                    "^[a-z]+@(acme|corp)\\.com$"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "email": "Bob@acme.com"
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op matches #3",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "email",
+                  "op": "matches",
+                  "values": [
+                    "^[a-z]+@(acme|corp)\\.com$"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "email": "bob@acme.co"
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op matches invalid regex #1",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "email",
+                  "op": "matches",
+                  "values": [
+                    "(unclosed"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "email": "(unclosed"
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op matches is unanchored #1",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "path",
+                  "op": "matches",
+                  "values": [
+                    "beta"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "path": "/app/beta/x"
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op lt #1",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "age",
+                  "op": "lt",
+                  "values": [
+                    18
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "age": 17
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op lt #2",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "age",
+                  "op": "lt",
+                  "values": [
+                    18
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "age": 18
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op lt #3",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "age",
+                  "op": "lt",
+                  "values": [
+                    18
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "age": "17"
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op lt #4",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "age",
+                  "op": "lt",
+                  "values": [
+                    18
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "age": "abc"
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op lt #5",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "age",
+                  "op": "lt",
+                  "values": [
+                    18
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "age": null
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op lte #1",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "age",
+                  "op": "lte",
+                  "values": [
+                    "18"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "age": 18
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op lte #2",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "age",
+                  "op": "lte",
+                  "values": [
+                    "18"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "age": 18.5
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op gt #1",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "score",
+                  "op": "gt",
+                  "values": [
+                    0.5
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "score": 0.51
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op gt #2",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "score",
+                  "op": "gt",
+                  "values": [
+                    0.5
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "score": 0.5
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op gt #3",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "score",
+                  "op": "gt",
+                  "values": [
+                    0.5
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "score": " 1e3 "
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op gt #4",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "score",
+                  "op": "gt",
+                  "values": [
+                    0.5
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "score": ""
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op gt #5",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "score",
+                  "op": "gt",
+                  "values": [
+                    0.5
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "score": true
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op gt hex string #1",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "n",
+                  "op": "gt",
+                  "values": [
+                    15
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "n": "0x10"
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op gt hex string #2",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "n",
+                  "op": "gt",
+                  "values": [
+                    15
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "n": "0x0f"
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op gte #1",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "n",
+                  "op": "gte",
+                  "values": [
+                    10
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "n": 10
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op gte #2",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "n",
+                  "op": "gte",
+                  "values": [
+                    10
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "n": 9.999
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op gte #3",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "n",
+                  "op": "gte",
+                  "values": [
+                    10
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "n": [
+          10
+        ]
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op semverEq #1",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "appVersion",
+                  "op": "semverEq",
+                  "values": [
+                    "4.2.0"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "appVersion": "4.2.0"
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op semverEq #2",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "appVersion",
+                  "op": "semverEq",
+                  "values": [
+                    "4.2.0"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "appVersion": "v4.2"
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op semverEq #3",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "appVersion",
+                  "op": "semverEq",
+                  "values": [
+                    "4.2.0"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "appVersion": "4.2.1"
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op semverEq #4",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "appVersion",
+                  "op": "semverEq",
+                  "values": [
+                    "4.2.0"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "appVersion": "4.2.0-beta"
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op semverLt #1",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "appVersion",
+                  "op": "semverLt",
+                  "values": [
+                    "v2.10.0"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "appVersion": "2.9.9"
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op semverLt #2",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "appVersion",
+                  "op": "semverLt",
+                  "values": [
+                    "v2.10.0"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "appVersion": "2.10"
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op semverLt #3",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "appVersion",
+                  "op": "semverLt",
+                  "values": [
+                    "v2.10.0"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "appVersion": "10.0.0"
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op semverLt #4",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "appVersion",
+                  "op": "semverLt",
+                  "values": [
+                    "v2.10.0"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "appVersion": "garbage"
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op semverLt #5",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "appVersion",
+                  "op": "semverLt",
+                  "values": [
+                    "v2.10.0"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "appVersion": 2
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op semverGt #1",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "appVersion",
+                  "op": "semverGt",
+                  "values": [
+                    "1"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "appVersion": "1.0.1"
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op semverGt #2",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "appVersion",
+                  "op": "semverGt",
+                  "values": [
+                    "1"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "appVersion": " v1.0.0 "
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op semverGt #3",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "appVersion",
+                  "op": "semverGt",
+                  "values": [
+                    "1"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "appVersion": "0.99"
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op exists #1",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "email",
+                  "op": "exists",
+                  "values": []
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "email": "x"
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op exists #2",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "email",
+                  "op": "exists",
+                  "values": []
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "email": ""
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op exists #3",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "email",
+                  "op": "exists",
+                  "values": []
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "email": null
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op exists #4",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "email",
+                  "op": "exists",
+                  "values": []
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u"
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op exists negated #1",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "email",
+                  "op": "exists",
+                  "values": [],
+                  "negate": true
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u"
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op exists negated #2",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "email",
+                  "op": "exists",
+                  "values": [],
+                  "negate": true
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "email": "x"
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op in negated #1",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "plan",
+                  "op": "in",
+                  "values": [
+                    "free"
+                  ],
+                  "negate": true
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "plan": "pro"
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op in negated #2",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "plan",
+                  "op": "in",
+                  "values": [
+                    "free"
+                  ],
+                  "negate": true
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "plan": "free"
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op in negated #3",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "plan",
+                  "op": "in",
+                  "values": [
+                    "free"
+                  ],
+                  "negate": true
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u"
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op notIn negated #1",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "plan",
+                  "op": "notIn",
+                  "values": [
+                    "free"
+                  ],
+                  "negate": true
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "plan": "free"
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op notIn negated #2",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "plan",
+                  "op": "notIn",
+                  "values": [
+                    "free"
+                  ],
+                  "negate": true
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u"
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op array attribute matches if any element matches #1",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "groups",
+                  "op": "in",
+                  "values": [
+                    "beta"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "groups": [
+          "alpha",
+          "beta"
+        ]
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op array attribute matches if any element matches #2",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "groups",
+                  "op": "in",
+                  "values": [
+                    "beta"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "groups": [
+          "alpha"
+        ]
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op array attribute matches if any element matches #3",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "groups",
+                  "op": "in",
+                  "values": [
+                    "beta"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "groups": []
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op dotted path #1",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "account.plan",
+                  "op": "in",
+                  "values": [
+                    "enterprise"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "account": {
+          "plan": "enterprise"
+        }
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op dotted path #2",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "account.plan",
+                  "op": "in",
+                  "values": [
+                    "enterprise"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "account": {
+          "plan": "pro"
+        }
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op dotted path #3",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "account.plan",
+                  "op": "in",
+                  "values": [
+                    "enterprise"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "account": "enterprise"
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op dotted path #4",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "account.plan",
+                  "op": "in",
+                  "values": [
+                    "enterprise"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u"
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op deep dotted path #1",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "a.b.c",
+                  "op": "gte",
+                  "values": [
+                    3
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "a": {
+          "b": {
+            "c": 3
+          }
+        }
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op deep dotted path #2",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "a.b.c",
+                  "op": "gte",
+                  "values": [
+                    3
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "a": {
+          "b": null
+        }
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op literal dotted key beats nesting #1",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "account.plan",
+                  "op": "in",
+                  "values": [
+                    "flat"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "account.plan": "flat",
+        "account": {
+          "plan": "nested"
+        }
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op dotted path into array index #1",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "tags.0",
+                  "op": "in",
+                  "values": [
+                    "first"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "tags": [
+          "first",
+          "second"
+        ]
+      },
+      "fallback": false,
+      "expected": {
+        "value": true,
+        "variation": "on",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "r1",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "op unknown operator never matches #1",
+      "flag": {
+        "key": "op-test",
+        "kind": "boolean",
+        "variations": [
+          {
+            "key": "off",
+            "value": false
+          },
+          {
+            "key": "on",
+            "value": true
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "off",
+          "fallthrough": {
+            "variation": "off"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "r1",
+              "clauses": [
+                {
+                  "attribute": "plan",
+                  "op": "bogus",
+                  "values": [
+                    "pro"
+                  ]
+                }
+              ],
+              "serve": {
+                "variation": "on"
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "u",
+        "plan": "pro"
+      },
+      "fallback": false,
+      "expected": {
+        "value": false,
+        "variation": "off",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": false
+        }
+      }
+    },
+    {
+      "name": "rollout by key: \"user-1\"",
+      "flag": {
+        "key": "exp.checkout",
+        "kind": "string",
+        "variations": [
+          {
+            "key": "control",
+            "value": "control"
+          },
+          {
+            "key": "a",
+            "value": "treatment-a"
+          },
+          {
+            "key": "b",
+            "value": "treatment-b"
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "control",
+          "fallthrough": {
+            "rollout": [
+              {
+                "variation": "control",
+                "weight": 3333
+              },
+              {
+                "variation": "a",
+                "weight": 3333
+              },
+              {
+                "variation": "b",
+                "weight": 3334
+              }
+            ]
+          },
+          "version": 1
+        }
+      },
+      "context": {
+        "key": "user-1"
+      },
+      "fallback": "fb",
+      "expected": {
+        "value": "control",
+        "variation": "control",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": true
+        }
+      }
+    },
+    {
+      "name": "rollout by key: \"user-2\"",
+      "flag": {
+        "key": "exp.checkout",
+        "kind": "string",
+        "variations": [
+          {
+            "key": "control",
+            "value": "control"
+          },
+          {
+            "key": "a",
+            "value": "treatment-a"
+          },
+          {
+            "key": "b",
+            "value": "treatment-b"
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "control",
+          "fallthrough": {
+            "rollout": [
+              {
+                "variation": "control",
+                "weight": 3333
+              },
+              {
+                "variation": "a",
+                "weight": 3333
+              },
+              {
+                "variation": "b",
+                "weight": 3334
+              }
+            ]
+          },
+          "version": 1
+        }
+      },
+      "context": {
+        "key": "user-2"
+      },
+      "fallback": "fb",
+      "expected": {
+        "value": "treatment-a",
+        "variation": "a",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": true
+        }
+      }
+    },
+    {
+      "name": "rollout by key: \"user-3\"",
+      "flag": {
+        "key": "exp.checkout",
+        "kind": "string",
+        "variations": [
+          {
+            "key": "control",
+            "value": "control"
+          },
+          {
+            "key": "a",
+            "value": "treatment-a"
+          },
+          {
+            "key": "b",
+            "value": "treatment-b"
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "control",
+          "fallthrough": {
+            "rollout": [
+              {
+                "variation": "control",
+                "weight": 3333
+              },
+              {
+                "variation": "a",
+                "weight": 3333
+              },
+              {
+                "variation": "b",
+                "weight": 3334
+              }
+            ]
+          },
+          "version": 1
+        }
+      },
+      "context": {
+        "key": "user-3"
+      },
+      "fallback": "fb",
+      "expected": {
+        "value": "treatment-a",
+        "variation": "a",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": true
+        }
+      }
+    },
+    {
+      "name": "rollout by key: \"user-42\"",
+      "flag": {
+        "key": "exp.checkout",
+        "kind": "string",
+        "variations": [
+          {
+            "key": "control",
+            "value": "control"
+          },
+          {
+            "key": "a",
+            "value": "treatment-a"
+          },
+          {
+            "key": "b",
+            "value": "treatment-b"
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "control",
+          "fallthrough": {
+            "rollout": [
+              {
+                "variation": "control",
+                "weight": 3333
+              },
+              {
+                "variation": "a",
+                "weight": 3333
+              },
+              {
+                "variation": "b",
+                "weight": 3334
+              }
+            ]
+          },
+          "version": 1
+        }
+      },
+      "context": {
+        "key": "user-42"
+      },
+      "fallback": "fb",
+      "expected": {
+        "value": "treatment-b",
+        "variation": "b",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": true
+        }
+      }
+    },
+    {
+      "name": "rollout by key: \"üser-ñ\"",
+      "flag": {
+        "key": "exp.checkout",
+        "kind": "string",
+        "variations": [
+          {
+            "key": "control",
+            "value": "control"
+          },
+          {
+            "key": "a",
+            "value": "treatment-a"
+          },
+          {
+            "key": "b",
+            "value": "treatment-b"
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "control",
+          "fallthrough": {
+            "rollout": [
+              {
+                "variation": "control",
+                "weight": 3333
+              },
+              {
+                "variation": "a",
+                "weight": 3333
+              },
+              {
+                "variation": "b",
+                "weight": 3334
+              }
+            ]
+          },
+          "version": 1
+        }
+      },
+      "context": {
+        "key": "üser-ñ"
+      },
+      "fallback": "fb",
+      "expected": {
+        "value": "treatment-a",
+        "variation": "a",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": true
+        }
+      }
+    },
+    {
+      "name": "rollout by key: \"用户-7\"",
+      "flag": {
+        "key": "exp.checkout",
+        "kind": "string",
+        "variations": [
+          {
+            "key": "control",
+            "value": "control"
+          },
+          {
+            "key": "a",
+            "value": "treatment-a"
+          },
+          {
+            "key": "b",
+            "value": "treatment-b"
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "control",
+          "fallthrough": {
+            "rollout": [
+              {
+                "variation": "control",
+                "weight": 3333
+              },
+              {
+                "variation": "a",
+                "weight": 3333
+              },
+              {
+                "variation": "b",
+                "weight": 3334
+              }
+            ]
+          },
+          "version": 1
+        }
+      },
+      "context": {
+        "key": "用户-7"
+      },
+      "fallback": "fb",
+      "expected": {
+        "value": "treatment-a",
+        "variation": "a",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": true
+        }
+      }
+    },
+    {
+      "name": "rollout by key: \"😀-emoji\"",
+      "flag": {
+        "key": "exp.checkout",
+        "kind": "string",
+        "variations": [
+          {
+            "key": "control",
+            "value": "control"
+          },
+          {
+            "key": "a",
+            "value": "treatment-a"
+          },
+          {
+            "key": "b",
+            "value": "treatment-b"
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "control",
+          "fallthrough": {
+            "rollout": [
+              {
+                "variation": "control",
+                "weight": 3333
+              },
+              {
+                "variation": "a",
+                "weight": 3333
+              },
+              {
+                "variation": "b",
+                "weight": 3334
+              }
+            ]
+          },
+          "version": 1
+        }
+      },
+      "context": {
+        "key": "😀-emoji"
+      },
+      "fallback": "fb",
+      "expected": {
+        "value": "treatment-a",
+        "variation": "a",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": true
+        }
+      }
+    },
+    {
+      "name": "rollout by key: \"\"",
+      "flag": {
+        "key": "exp.checkout",
+        "kind": "string",
+        "variations": [
+          {
+            "key": "control",
+            "value": "control"
+          },
+          {
+            "key": "a",
+            "value": "treatment-a"
+          },
+          {
+            "key": "b",
+            "value": "treatment-b"
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "control",
+          "fallthrough": {
+            "rollout": [
+              {
+                "variation": "control",
+                "weight": 3333
+              },
+              {
+                "variation": "a",
+                "weight": 3333
+              },
+              {
+                "variation": "b",
+                "weight": 3334
+              }
+            ]
+          },
+          "version": 1
+        }
+      },
+      "context": {
+        "key": ""
+      },
+      "fallback": "fb",
+      "expected": {
+        "value": "control",
+        "variation": "control",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": true
+        }
+      }
+    },
+    {
+      "name": "rollout spread #0",
+      "flag": {
+        "key": "exp.checkout",
+        "kind": "string",
+        "variations": [
+          {
+            "key": "control",
+            "value": "control"
+          },
+          {
+            "key": "a",
+            "value": "treatment-a"
+          },
+          {
+            "key": "b",
+            "value": "treatment-b"
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "control",
+          "fallthrough": {
+            "rollout": [
+              {
+                "variation": "control",
+                "weight": 3333
+              },
+              {
+                "variation": "a",
+                "weight": 3333
+              },
+              {
+                "variation": "b",
+                "weight": 3334
+              }
+            ]
+          },
+          "version": 1
+        }
+      },
+      "context": {
+        "key": "spread-0"
+      },
+      "fallback": "fb",
+      "expected": {
+        "value": "control",
+        "variation": "control",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": true
+        }
+      }
+    },
+    {
+      "name": "rollout spread #1",
+      "flag": {
+        "key": "exp.checkout",
+        "kind": "string",
+        "variations": [
+          {
+            "key": "control",
+            "value": "control"
+          },
+          {
+            "key": "a",
+            "value": "treatment-a"
+          },
+          {
+            "key": "b",
+            "value": "treatment-b"
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "control",
+          "fallthrough": {
+            "rollout": [
+              {
+                "variation": "control",
+                "weight": 3333
+              },
+              {
+                "variation": "a",
+                "weight": 3333
+              },
+              {
+                "variation": "b",
+                "weight": 3334
+              }
+            ]
+          },
+          "version": 1
+        }
+      },
+      "context": {
+        "key": "spread-7919"
+      },
+      "fallback": "fb",
+      "expected": {
+        "value": "treatment-a",
+        "variation": "a",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": true
+        }
+      }
+    },
+    {
+      "name": "rollout spread #2",
+      "flag": {
+        "key": "exp.checkout",
+        "kind": "string",
+        "variations": [
+          {
+            "key": "control",
+            "value": "control"
+          },
+          {
+            "key": "a",
+            "value": "treatment-a"
+          },
+          {
+            "key": "b",
+            "value": "treatment-b"
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "control",
+          "fallthrough": {
+            "rollout": [
+              {
+                "variation": "control",
+                "weight": 3333
+              },
+              {
+                "variation": "a",
+                "weight": 3333
+              },
+              {
+                "variation": "b",
+                "weight": 3334
+              }
+            ]
+          },
+          "version": 1
+        }
+      },
+      "context": {
+        "key": "spread-15838"
+      },
+      "fallback": "fb",
+      "expected": {
+        "value": "control",
+        "variation": "control",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": true
+        }
+      }
+    },
+    {
+      "name": "rollout spread #3",
+      "flag": {
+        "key": "exp.checkout",
+        "kind": "string",
+        "variations": [
+          {
+            "key": "control",
+            "value": "control"
+          },
+          {
+            "key": "a",
+            "value": "treatment-a"
+          },
+          {
+            "key": "b",
+            "value": "treatment-b"
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "control",
+          "fallthrough": {
+            "rollout": [
+              {
+                "variation": "control",
+                "weight": 3333
+              },
+              {
+                "variation": "a",
+                "weight": 3333
+              },
+              {
+                "variation": "b",
+                "weight": 3334
+              }
+            ]
+          },
+          "version": 1
+        }
+      },
+      "context": {
+        "key": "spread-23757"
+      },
+      "fallback": "fb",
+      "expected": {
+        "value": "control",
+        "variation": "control",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": true
+        }
+      }
+    },
+    {
+      "name": "rollout spread #4",
+      "flag": {
+        "key": "exp.checkout",
+        "kind": "string",
+        "variations": [
+          {
+            "key": "control",
+            "value": "control"
+          },
+          {
+            "key": "a",
+            "value": "treatment-a"
+          },
+          {
+            "key": "b",
+            "value": "treatment-b"
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "control",
+          "fallthrough": {
+            "rollout": [
+              {
+                "variation": "control",
+                "weight": 3333
+              },
+              {
+                "variation": "a",
+                "weight": 3333
+              },
+              {
+                "variation": "b",
+                "weight": 3334
+              }
+            ]
+          },
+          "version": 1
+        }
+      },
+      "context": {
+        "key": "spread-31676"
+      },
+      "fallback": "fb",
+      "expected": {
+        "value": "treatment-a",
+        "variation": "a",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": true
+        }
+      }
+    },
+    {
+      "name": "rollout spread #5",
+      "flag": {
+        "key": "exp.checkout",
+        "kind": "string",
+        "variations": [
+          {
+            "key": "control",
+            "value": "control"
+          },
+          {
+            "key": "a",
+            "value": "treatment-a"
+          },
+          {
+            "key": "b",
+            "value": "treatment-b"
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "control",
+          "fallthrough": {
+            "rollout": [
+              {
+                "variation": "control",
+                "weight": 3333
+              },
+              {
+                "variation": "a",
+                "weight": 3333
+              },
+              {
+                "variation": "b",
+                "weight": 3334
+              }
+            ]
+          },
+          "version": 1
+        }
+      },
+      "context": {
+        "key": "spread-39595"
+      },
+      "fallback": "fb",
+      "expected": {
+        "value": "control",
+        "variation": "control",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": true
+        }
+      }
+    },
+    {
+      "name": "rollout spread #6",
+      "flag": {
+        "key": "exp.checkout",
+        "kind": "string",
+        "variations": [
+          {
+            "key": "control",
+            "value": "control"
+          },
+          {
+            "key": "a",
+            "value": "treatment-a"
+          },
+          {
+            "key": "b",
+            "value": "treatment-b"
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "control",
+          "fallthrough": {
+            "rollout": [
+              {
+                "variation": "control",
+                "weight": 3333
+              },
+              {
+                "variation": "a",
+                "weight": 3333
+              },
+              {
+                "variation": "b",
+                "weight": 3334
+              }
+            ]
+          },
+          "version": 1
+        }
+      },
+      "context": {
+        "key": "spread-47514"
+      },
+      "fallback": "fb",
+      "expected": {
+        "value": "treatment-a",
+        "variation": "a",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": true
+        }
+      }
+    },
+    {
+      "name": "rollout spread #7",
+      "flag": {
+        "key": "exp.checkout",
+        "kind": "string",
+        "variations": [
+          {
+            "key": "control",
+            "value": "control"
+          },
+          {
+            "key": "a",
+            "value": "treatment-a"
+          },
+          {
+            "key": "b",
+            "value": "treatment-b"
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "control",
+          "fallthrough": {
+            "rollout": [
+              {
+                "variation": "control",
+                "weight": 3333
+              },
+              {
+                "variation": "a",
+                "weight": 3333
+              },
+              {
+                "variation": "b",
+                "weight": 3334
+              }
+            ]
+          },
+          "version": 1
+        }
+      },
+      "context": {
+        "key": "spread-55433"
+      },
+      "fallback": "fb",
+      "expected": {
+        "value": "treatment-b",
+        "variation": "b",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": true
+        }
+      }
+    },
+    {
+      "name": "rollout spread #8",
+      "flag": {
+        "key": "exp.checkout",
+        "kind": "string",
+        "variations": [
+          {
+            "key": "control",
+            "value": "control"
+          },
+          {
+            "key": "a",
+            "value": "treatment-a"
+          },
+          {
+            "key": "b",
+            "value": "treatment-b"
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "control",
+          "fallthrough": {
+            "rollout": [
+              {
+                "variation": "control",
+                "weight": 3333
+              },
+              {
+                "variation": "a",
+                "weight": 3333
+              },
+              {
+                "variation": "b",
+                "weight": 3334
+              }
+            ]
+          },
+          "version": 1
+        }
+      },
+      "context": {
+        "key": "spread-63352"
+      },
+      "fallback": "fb",
+      "expected": {
+        "value": "treatment-b",
+        "variation": "b",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": true
+        }
+      }
+    },
+    {
+      "name": "rollout spread #9",
+      "flag": {
+        "key": "exp.checkout",
+        "kind": "string",
+        "variations": [
+          {
+            "key": "control",
+            "value": "control"
+          },
+          {
+            "key": "a",
+            "value": "treatment-a"
+          },
+          {
+            "key": "b",
+            "value": "treatment-b"
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "control",
+          "fallthrough": {
+            "rollout": [
+              {
+                "variation": "control",
+                "weight": 3333
+              },
+              {
+                "variation": "a",
+                "weight": 3333
+              },
+              {
+                "variation": "b",
+                "weight": 3334
+              }
+            ]
+          },
+          "version": 1
+        }
+      },
+      "context": {
+        "key": "spread-71271"
+      },
+      "fallback": "fb",
+      "expected": {
+        "value": "treatment-b",
+        "variation": "b",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": true
+        }
+      }
+    },
+    {
+      "name": "rollout spread #10",
+      "flag": {
+        "key": "exp.checkout",
+        "kind": "string",
+        "variations": [
+          {
+            "key": "control",
+            "value": "control"
+          },
+          {
+            "key": "a",
+            "value": "treatment-a"
+          },
+          {
+            "key": "b",
+            "value": "treatment-b"
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "control",
+          "fallthrough": {
+            "rollout": [
+              {
+                "variation": "control",
+                "weight": 3333
+              },
+              {
+                "variation": "a",
+                "weight": 3333
+              },
+              {
+                "variation": "b",
+                "weight": 3334
+              }
+            ]
+          },
+          "version": 1
+        }
+      },
+      "context": {
+        "key": "spread-79190"
+      },
+      "fallback": "fb",
+      "expected": {
+        "value": "control",
+        "variation": "control",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": true
+        }
+      }
+    },
+    {
+      "name": "rollout spread #11",
+      "flag": {
+        "key": "exp.checkout",
+        "kind": "string",
+        "variations": [
+          {
+            "key": "control",
+            "value": "control"
+          },
+          {
+            "key": "a",
+            "value": "treatment-a"
+          },
+          {
+            "key": "b",
+            "value": "treatment-b"
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "control",
+          "fallthrough": {
+            "rollout": [
+              {
+                "variation": "control",
+                "weight": 3333
+              },
+              {
+                "variation": "a",
+                "weight": 3333
+              },
+              {
+                "variation": "b",
+                "weight": 3334
+              }
+            ]
+          },
+          "version": 1
+        }
+      },
+      "context": {
+        "key": "spread-87109"
+      },
+      "fallback": "fb",
+      "expected": {
+        "value": "treatment-a",
+        "variation": "a",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": true
+        }
+      }
+    },
+    {
+      "name": "rollout uses salt",
+      "flag": {
+        "key": "exp.checkout",
+        "kind": "string",
+        "variations": [
+          {
+            "key": "control",
+            "value": "control"
+          },
+          {
+            "key": "a",
+            "value": "treatment-a"
+          },
+          {
+            "key": "b",
+            "value": "treatment-b"
+          }
+        ],
+        "salt": "custom-salt",
+        "config": {
+          "enabled": true,
+          "offVariation": "control",
+          "fallthrough": {
+            "rollout": [
+              {
+                "variation": "control",
+                "weight": 3333
+              },
+              {
+                "variation": "a",
+                "weight": 3333
+              },
+              {
+                "variation": "b",
+                "weight": 3334
+              }
+            ]
+          },
+          "version": 1
+        }
+      },
+      "context": {
+        "key": "user-1"
+      },
+      "fallback": "fb",
+      "expected": {
+        "value": "treatment-b",
+        "variation": "b",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": true
+        }
+      }
+    },
+    {
+      "name": "rollout uses seed over salt",
+      "flag": {
+        "key": "exp.checkout",
+        "kind": "string",
+        "variations": [
+          {
+            "key": "control",
+            "value": "control"
+          },
+          {
+            "key": "a",
+            "value": "treatment-a"
+          },
+          {
+            "key": "b",
+            "value": "treatment-b"
+          }
+        ],
+        "salt": "custom-salt",
+        "config": {
+          "enabled": true,
+          "offVariation": "control",
+          "fallthrough": {
+            "rollout": [
+              {
+                "variation": "control",
+                "weight": 3333
+              },
+              {
+                "variation": "a",
+                "weight": 3333
+              },
+              {
+                "variation": "b",
+                "weight": 3334
+              }
+            ],
+            "seed": "s-1"
+          },
+          "version": 1
+        }
+      },
+      "context": {
+        "key": "user-1"
+      },
+      "fallback": "fb",
+      "expected": {
+        "value": "treatment-b",
+        "variation": "b",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": true
+        }
+      }
+    },
+    {
+      "name": "rollout bucketBy attribute",
+      "flag": {
+        "key": "exp.checkout",
+        "kind": "string",
+        "variations": [
+          {
+            "key": "control",
+            "value": "control"
+          },
+          {
+            "key": "a",
+            "value": "treatment-a"
+          },
+          {
+            "key": "b",
+            "value": "treatment-b"
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "control",
+          "fallthrough": {
+            "rollout": [
+              {
+                "variation": "control",
+                "weight": 3333
+              },
+              {
+                "variation": "a",
+                "weight": 3333
+              },
+              {
+                "variation": "b",
+                "weight": 3334
+              }
+            ],
+            "bucketBy": "accountId"
+          },
+          "version": 1
+        }
+      },
+      "context": {
+        "key": "user-1",
+        "accountId": "acct-9"
+      },
+      "fallback": "fb",
+      "expected": {
+        "value": "treatment-a",
+        "variation": "a",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": true
+        }
+      }
+    },
+    {
+      "name": "rollout bucketBy number attribute",
+      "flag": {
+        "key": "exp.checkout",
+        "kind": "string",
+        "variations": [
+          {
+            "key": "control",
+            "value": "control"
+          },
+          {
+            "key": "a",
+            "value": "treatment-a"
+          },
+          {
+            "key": "b",
+            "value": "treatment-b"
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "control",
+          "fallthrough": {
+            "rollout": [
+              {
+                "variation": "control",
+                "weight": 3333
+              },
+              {
+                "variation": "a",
+                "weight": 3333
+              },
+              {
+                "variation": "b",
+                "weight": 3334
+              }
+            ],
+            "bucketBy": "orgId"
+          },
+          "version": 1
+        }
+      },
+      "context": {
+        "key": "user-1",
+        "orgId": 1234
+      },
+      "fallback": "fb",
+      "expected": {
+        "value": "control",
+        "variation": "control",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": true
+        }
+      }
+    },
+    {
+      "name": "rollout bucketBy dotted attribute",
+      "flag": {
+        "key": "exp.checkout",
+        "kind": "string",
+        "variations": [
+          {
+            "key": "control",
+            "value": "control"
+          },
+          {
+            "key": "a",
+            "value": "treatment-a"
+          },
+          {
+            "key": "b",
+            "value": "treatment-b"
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "control",
+          "fallthrough": {
+            "rollout": [
+              {
+                "variation": "control",
+                "weight": 3333
+              },
+              {
+                "variation": "a",
+                "weight": 3333
+              },
+              {
+                "variation": "b",
+                "weight": 3334
+              }
+            ],
+            "bucketBy": "account.id"
+          },
+          "version": 1
+        }
+      },
+      "context": {
+        "key": "u",
+        "account": {
+          "id": "a-1"
+        }
+      },
+      "fallback": "fb",
+      "expected": {
+        "value": "treatment-a",
+        "variation": "a",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": true
+        }
+      }
+    },
+    {
+      "name": "rollout bucketBy missing falls back to key",
+      "flag": {
+        "key": "exp.checkout",
+        "kind": "string",
+        "variations": [
+          {
+            "key": "control",
+            "value": "control"
+          },
+          {
+            "key": "a",
+            "value": "treatment-a"
+          },
+          {
+            "key": "b",
+            "value": "treatment-b"
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "control",
+          "fallthrough": {
+            "rollout": [
+              {
+                "variation": "control",
+                "weight": 3333
+              },
+              {
+                "variation": "a",
+                "weight": 3333
+              },
+              {
+                "variation": "b",
+                "weight": 3334
+              }
+            ],
+            "bucketBy": "accountId"
+          },
+          "version": 1
+        }
+      },
+      "context": {
+        "key": "user-1"
+      },
+      "fallback": "fb",
+      "expected": {
+        "value": "control",
+        "variation": "control",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": true
+        }
+      }
+    },
+    {
+      "name": "rollout bucketBy null falls back to key",
+      "flag": {
+        "key": "exp.checkout",
+        "kind": "string",
+        "variations": [
+          {
+            "key": "control",
+            "value": "control"
+          },
+          {
+            "key": "a",
+            "value": "treatment-a"
+          },
+          {
+            "key": "b",
+            "value": "treatment-b"
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "control",
+          "fallthrough": {
+            "rollout": [
+              {
+                "variation": "control",
+                "weight": 3333
+              },
+              {
+                "variation": "a",
+                "weight": 3333
+              },
+              {
+                "variation": "b",
+                "weight": 3334
+              }
+            ],
+            "bucketBy": "accountId"
+          },
+          "version": 1
+        }
+      },
+      "context": {
+        "key": "user-1",
+        "accountId": null
+      },
+      "fallback": "fb",
+      "expected": {
+        "value": "control",
+        "variation": "control",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": true
+        }
+      }
+    },
+    {
+      "name": "rollout skips zero weights",
+      "flag": {
+        "key": "exp.checkout",
+        "kind": "string",
+        "variations": [
+          {
+            "key": "control",
+            "value": "control"
+          },
+          {
+            "key": "a",
+            "value": "treatment-a"
+          },
+          {
+            "key": "b",
+            "value": "treatment-b"
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "control",
+          "fallthrough": {
+            "rollout": [
+              {
+                "variation": "a",
+                "weight": 0
+              },
+              {
+                "variation": "b",
+                "weight": 10
+              }
+            ]
+          },
+          "version": 1
+        }
+      },
+      "context": {
+        "key": "user-1"
+      },
+      "fallback": "fb",
+      "expected": {
+        "value": "treatment-b",
+        "variation": "b",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": true
+        }
+      }
+    },
+    {
+      "name": "rollout treats negative weights as zero",
+      "flag": {
+        "key": "exp.checkout",
+        "kind": "string",
+        "variations": [
+          {
+            "key": "control",
+            "value": "control"
+          },
+          {
+            "key": "a",
+            "value": "treatment-a"
+          },
+          {
+            "key": "b",
+            "value": "treatment-b"
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "control",
+          "fallthrough": {
+            "rollout": [
+              {
+                "variation": "a",
+                "weight": -50
+              },
+              {
+                "variation": "b",
+                "weight": 1
+              }
+            ]
+          },
+          "version": 1
+        }
+      },
+      "context": {
+        "key": "user-2"
+      },
+      "fallback": "fb",
+      "expected": {
+        "value": "treatment-b",
+        "variation": "b",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": true
+        }
+      }
+    },
+    {
+      "name": "rollout 100% to one variation",
+      "flag": {
+        "key": "exp.checkout",
+        "kind": "string",
+        "variations": [
+          {
+            "key": "control",
+            "value": "control"
+          },
+          {
+            "key": "a",
+            "value": "treatment-a"
+          },
+          {
+            "key": "b",
+            "value": "treatment-b"
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "control",
+          "fallthrough": {
+            "rollout": [
+              {
+                "variation": "control",
+                "weight": 0
+              },
+              {
+                "variation": "a",
+                "weight": 100
+              }
+            ]
+          },
+          "version": 1
+        }
+      },
+      "context": {
+        "key": "user-3"
+      },
+      "fallback": "fb",
+      "expected": {
+        "value": "treatment-a",
+        "variation": "a",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": true
+        }
+      }
+    },
+    {
+      "name": "rollout inside a rule",
+      "flag": {
+        "key": "exp.checkout",
+        "kind": "string",
+        "variations": [
+          {
+            "key": "control",
+            "value": "control"
+          },
+          {
+            "key": "a",
+            "value": "treatment-a"
+          },
+          {
+            "key": "b",
+            "value": "treatment-b"
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "control",
+          "fallthrough": {
+            "variation": "control"
+          },
+          "version": 1,
+          "rules": [
+            {
+              "id": "pro-split",
+              "clauses": [
+                {
+                  "attribute": "plan",
+                  "op": "in",
+                  "values": [
+                    "pro"
+                  ]
+                }
+              ],
+              "serve": {
+                "rollout": [
+                  {
+                    "variation": "control",
+                    "weight": 3333
+                  },
+                  {
+                    "variation": "a",
+                    "weight": 3333
+                  },
+                  {
+                    "variation": "b",
+                    "weight": 3334
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "context": {
+        "key": "user-9",
+        "plan": "pro"
+      },
+      "fallback": "fb",
+      "expected": {
+        "value": "control",
+        "variation": "control",
+        "reason": {
+          "kind": "RULE_MATCH",
+          "ruleId": "pro-split",
+          "inRollout": true
+        }
+      }
+    },
+    {
+      "name": "rollout with fractional weights",
+      "flag": {
+        "key": "exp.checkout",
+        "kind": "string",
+        "variations": [
+          {
+            "key": "control",
+            "value": "control"
+          },
+          {
+            "key": "a",
+            "value": "treatment-a"
+          },
+          {
+            "key": "b",
+            "value": "treatment-b"
+          }
+        ],
+        "config": {
+          "enabled": true,
+          "offVariation": "control",
+          "fallthrough": {
+            "rollout": [
+              {
+                "variation": "a",
+                "weight": 0.25
+              },
+              {
+                "variation": "b",
+                "weight": 0.75
+              }
+            ]
+          },
+          "version": 1
+        }
+      },
+      "context": {
+        "key": "frac"
+      },
+      "fallback": "fb",
+      "expected": {
+        "value": "treatment-a",
+        "variation": "a",
+        "reason": {
+          "kind": "FALLTHROUGH",
+          "inRollout": true
+        }
+      }
+    }
+  ]
+}

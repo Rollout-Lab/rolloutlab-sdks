@@ -1,10 +1,39 @@
 {
   "name": "rolloutlab",
-  "version": "0.1.0",
-  "description": "Feature flags, percentage rollouts and A/B/n experiments your agent can run end to end — create flags, wrap code, roll out safely, read experiment results and clean up stale flags.",
-  "author": { "name": "Rollout Lab", "url": "https://rolloutlab.dev" },
+  "version": "0.2.0",
+  "description": "Create feature flags, roll them out safely, flip kill switches, run A/B/n experiments and clean up stale flags without leaving your agent. Signs in with your Rollout Lab account; no token to copy.",
+  "author": {
+    "name": "Rollout Lab",
+    "url": "https://rolloutlab.dev"
+  },
   "homepage": "https://rolloutlab.dev",
   "repository": "https://github.com/Rollout-Lab/rolloutlab-sdks",
   "license": "MIT",
-  "keywords": ["feature-flags", "rollouts", "experiments", "ab-testing", "mcp"]
+  "keywords": [
+    "feature-flags",
+    "rollouts",
+    "experiments",
+    "ab-testing",
+    "mcp"
+  ],
+  "displayName": "Rollout Lab",
+  "mcpServers": {
+    "rolloutlab": {
+      "type": "http",
+      "url": "https://mcp.rolloutlab.dev/mcp"
+    }
+  },
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://rolloutlab.dev/docs/agents/",
+  "supportUrl": "https://rolloutlab.dev/support/",
+  "privacyPolicyUrl": "https://rolloutlab.dev/legal/#privacy",
+  "termsOfServiceUrl": "https://rolloutlab.dev/legal/#terms",
+  "network": {
+    "hosts": [
+      "mcp.rolloutlab.dev",
+      "app.rolloutlab.dev",
+      "api.rolloutlab.dev",
+      "registry.npmjs.org"
+    ]
+  }
 }

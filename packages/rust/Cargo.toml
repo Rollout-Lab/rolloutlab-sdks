@@ -1,0 +1,37 @@
+[package]
+name = "rolloutlab"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+description = "Rollout Lab feature flags and experiments for Rust servers: local evaluation, polling, typed reads and events."
+license = "MIT"
+homepage = "https://rolloutlab.dev"
+documentation = "https://docs.rs/rolloutlab"
+repository = "https://github.com/Rollout-Lab/rolloutlab-sdks/tree/main/packages/rust"
+readme = "README.md"
+keywords = ["feature-flags", "feature-toggles", "ab-testing", "experiments", "rollout"]
+categories = ["config", "development-tools", "web-programming"]
+include = ["src/**", "Cargo.toml", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[features]
+default = ["reqwest"]
+# The polling client (tokio). Without it the crate is the evaluation engine only, which also builds for WASM.
+client = ["dep:tokio", "dep:arc-swap"]
+# The default HTTP transport: reqwest with rustls. Turn it off to bring your own `Transport`.
+reqwest = ["client", "dep:reqwest"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+indexmap = "2"
+regex = "1"
+arc-swap = { version = "1", optional = true }
+tokio = { version = "1", features = ["rt", "time", "sync", "macros"], optional = true }
+reqwest = { version = "0.13", default-features = false, features = ["rustls"], optional = true }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync", "test-util"] }
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]

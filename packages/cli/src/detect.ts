@@ -121,13 +121,46 @@ function detectDart(dir: string): Omit<DetectedProject, "path"> | null {
   };
 }
 
+function detectPhp(dir: string): Omit<DetectedProject, "path"> | null {
+  const composer = has(dir, "composer.json");
+  // A WordPress install without Composer still has wp-config.php (or wp-config-sample.php) at its root.
+  const wpConfig = ["wp-config.php", "wp-config-sample.php"].find((f) => has(dir, f));
+  if (!composer && !wpConfig) return null;
+  let deps: Record<string, string> = {};
+  if (composer) {
+    try {
+      const j = JSON.parse(read(join(dir, "composer.json")));
+      deps = { ...j.require, ...j["require-dev"] };
+    } catch {
+      // unreadable composer.json: still a PHP project
+    }
+  }
+  const d = (n: string) => n in deps;
+  const framework = d("laravel/framework") ? "Laravel" : d("symfony/framework-bundle") ? "Symfony"
+    : wpConfig || d("johnpbloch/wordpress") || d("roots/wordpress") || d("roots/bedrock") ? "WordPress" : undefined;
+  return {
+    manifest: composer ? "composer.json" : wpConfig!,
+    language: "PHP",
+    framework,
+    packageManager: "composer",
+    side: "server",
+    sdkInstalled: d("rolloutlab/rolloutlab"),
+    sdk: {
+      package: "rolloutlab/rolloutlab",
+      install: null,
+      released: false,
+      note: `The PHP SDK (Laravel and Symfony support built in) is coming soon to Packagist as rolloutlab/rolloutlab; docs: https://rolloutlab.dev/docs/php/. ${REST_NOTE.replace("Not released yet. ", "")}`,
+    },
+  };
+}
+
 function detectPython(dir: string): Omit<DetectedProject, "path"> | null {
   const manifest = ["pyproject.toml", "requirements.txt", "setup.py", "Pipfile"].find((f) => has(dir, f)) ?? anyWithExt(dir, ".txt")?.match(/^requirements.*\.txt$/)?.[0];
   if (!manifest) return null;
   const text = ["pyproject.toml", "requirements.txt", "setup.py", "Pipfile"].map((f) => read(join(dir, f))).join("\n").toLowerCase();
   const framework = /\bdjango\b/.test(text) ? "Django" : /\bfastapi\b/.test(text) ? "FastAPI" : /\bflask\b/.test(text) ? "Flask" : undefined;
   const pm = has(dir, "uv.lock") ? "uv" : has(dir, "poetry.lock") || /\[tool\.poetry\]/.test(text) ? "poetry" : has(dir, "Pipfile") ? "pipenv" : "pip";
-  return { manifest, language: "Python", framework, packageManager: pm, side: "server", sdkInstalled: /\brolloutlab\b/.test(text), sdk: unreleased("rolloutlab") };
+  return { manifest, language: "Python", framework, packageManager: pm, side: "server", sdkInstalled: /\brolloutlab\b/.test(text), sdk: { package: "rolloutlab", install: null, released: false, note: `The Python SDK is coming soon to PyPI (docs: https://rolloutlab.dev/docs/python/). ${REST_NOTE.replace("Not released yet. ", "")}` } };
 }
 
 function detectDotnet(dir: string): Omit<DetectedProject, "path"> | null {
@@ -135,7 +168,21 @@ function detectDotnet(dir: string): Omit<DetectedProject, "path"> | null {
   if (!manifest) return null;
   const proj = read(join(dir, manifest));
   const framework = /Microsoft\.NET\.Sdk\.Web|Microsoft\.AspNetCore/.test(proj) ? "ASP.NET Core" : /Microsoft\.NET\.Sdk\.Maui|<UseMaui>/.test(proj) ? ".NET MAUI" : undefined;
-  return { manifest, language: "C#/.NET", framework, packageManager: "dotnet", side: framework === ".NET MAUI" ? "client" : "server", sdkInstalled: /RolloutLab/i.test(proj), sdk: unreleased("RolloutLab") };
+  const client = framework === ".NET MAUI";
+  return {
+    manifest,
+    language: "C#/.NET",
+    framework,
+    packageManager: "dotnet",
+    side: client ? "client" : "server",
+    sdkInstalled: /<PackageReference\s+Include="RolloutLab(\.Extensions\.Hosting)?"/i.test(proj),
+    sdk: {
+      package: framework === "ASP.NET Core" ? "RolloutLab.Extensions.Hosting" : "RolloutLab",
+      install: null,
+      released: false,
+      note: `The .NET SDK is coming soon to NuGet (docs: https://rolloutlab.dev/docs/dotnet/). ${REST_NOTE.replace("Not released yet. ", "")}`,
+    },
+  };
 }
 
 function detectGradle(dir: string): Omit<DetectedProject, "path"> | null {
@@ -144,11 +191,23 @@ function detectGradle(dir: string): Omit<DetectedProject, "path"> | null {
   const text = read(join(dir, manifest)) + read(join(dir, "app", "build.gradle.kts")) + read(join(dir, "app", "build.gradle"));
   const android = /com\.android\.(application|library)|id\("com\.android|android\s*\{/.test(text) || has(dir, "AndroidManifest.xml") || has(join(dir, "app", "src", "main"), "AndroidManifest.xml");
   if (android) {
-    return { manifest, language: "Kotlin", framework: "Android", packageManager: "gradle", side: "client", sdkInstalled: /rolloutlab/i.test(text), sdk: unreleased("dev.rolloutlab:rolloutlab-android") };
+    return { manifest, language: "Kotlin", framework: "Android", packageManager: "gradle", side: "client", sdkInstalled: /rolloutlab/i.test(text), sdk: { package: "dev.rolloutlab:rolloutlab-android", install: null, released: false, note: `The Android SDK is coming soon to Maven Central (use a client key rl_cli_…). ${REST_NOTE.replace("Not released yet. ", "")}` } };
   }
   const kotlin = manifest.endsWith(".kts") || /kotlin/.test(text);
   const framework = /spring-boot|org\.springframework\.boot/.test(text) ? "Spring Boot" : /io\.ktor/.test(text) ? "Ktor" : /quarkus/.test(text) ? "Quarkus" : undefined;
-  return { manifest, language: kotlin ? "Kotlin (JVM)" : "Java", framework, packageManager: manifest === "pom.xml" ? "maven" : "gradle", side: "server", sdkInstalled: /rolloutlab/i.test(text), sdk: unreleased("dev.rolloutlab:rolloutlab") };
+  return { manifest, language: kotlin ? "Kotlin (JVM)" : "Java", framework, packageManager: manifest === "pom.xml" ? "maven" : "gradle", side: "server", sdkInstalled: /rolloutlab/i.test(text), sdk: jvmSdk(framework, manifest) };
+}
+
+/** The Java/Kotlin server SDK (ROL-53). Spring Boot apps get the starter. Not on Maven Central yet. */
+function jvmSdk(framework: string | undefined, manifest: string): SdkInfo {
+  const artifact = framework === "Spring Boot" ? "rolloutlab-spring-boot-starter" : "rolloutlab-java";
+  const how = manifest === "pom.xml" ? "a <dependency> on" : 'implementation("…") of';
+  return {
+    package: `dev.rolloutlab:${artifact}`,
+    install: null,
+    released: false,
+    note: `The Java/Kotlin SDK is coming soon to Maven Central; once it's there, add ${how} dev.rolloutlab:${artifact} (docs: https://rolloutlab.dev/docs/java/). ${REST_NOTE.replace("Not released yet. ", "")}`,
+  };
 }
 
 function detectSwift(dir: string): Omit<DetectedProject, "path"> | null {
@@ -169,7 +228,22 @@ function detectSwift(dir: string): Omit<DetectedProject, "path"> | null {
     packageManager: manifest === "Podfile" ? "cocoapods" : "swift package manager",
     side: server ? "server" : "client",
     sdkInstalled: /rolloutlab/i.test(text),
-    sdk: unreleased("RolloutLab"),
+    sdk: { package: "RolloutLab", install: null, released: false, note: `The Swift package RolloutLab (Swift Package Manager, product "RolloutLab") is coming soon. Docs: https://rolloutlab.dev/docs/swift/. ${REST_NOTE.replace("Not released yet. ", "")}` },
+  };
+}
+
+function detectRust(dir: string): Omit<DetectedProject, "path"> | null {
+  if (!has(dir, "Cargo.toml")) return null;
+  const text = read(join(dir, "Cargo.toml"));
+  const framework = /^\s*axum\s*=/m.test(text) ? "Axum" : /^\s*actix-web\s*=/m.test(text) ? "Actix Web" : /^\s*rocket\s*=/m.test(text) ? "Rocket" : undefined;
+  return {
+    manifest: "Cargo.toml",
+    language: "Rust",
+    framework,
+    packageManager: "cargo",
+    side: "server",
+    sdkInstalled: /^\s*rolloutlab\s*=/m.test(text),
+    sdk: { package: "rolloutlab", install: null, released: false, note: `The Rust SDK (crate rolloutlab) is coming soon to crates.io. ${REST_NOTE.replace("Not released yet. ", "")}` },
   };
 }
 
@@ -179,6 +253,22 @@ function simple(dir: string, manifest: string, language: string, pm: string, fra
   const framework = frameworks.find(([re]) => re.test(text))?.[1];
   const sdk = comingSoon ? { ...unreleased(pkg), note: comingSoon + REST_NOTE.replace("Not released yet. ", "") } : unreleased(pkg);
   return { manifest, language, framework, packageManager: pm, side: "server", sdkInstalled: /rolloutlab/i.test(text), sdk };
+}
+
+function detectRuby(dir: string): Omit<DetectedProject, "path"> | null {
+  const manifest = has(dir, "Gemfile") ? "Gemfile" : has(dir, "gems.rb") ? "gems.rb" : anyWithExt(dir, ".gemspec");
+  if (!manifest) return null;
+  const text = read(join(dir, manifest)) + read(join(dir, "Gemfile.lock"));
+  const framework = /['"]rails['"]|^\s+rails \(/m.test(text) ? "Rails" : /['"]sinatra['"]/.test(text) ? "Sinatra" : /['"]hanami['"]/.test(text) ? "Hanami" : undefined;
+  return {
+    manifest,
+    language: "Ruby",
+    framework,
+    packageManager: "bundler",
+    side: "server",
+    sdkInstalled: /['"]rolloutlab['"]|^\s+rolloutlab \(/m.test(text),
+    sdk: { package: "rolloutlab", install: null, released: false, note: `The Ruby gem is coming soon to RubyGems. ${REST_NOTE.replace("Not released yet. ", "")}` },
+  };
 }
 
 /** The Go SDK's module path (packages/go, published from Rollout-Lab/rolloutlab-go; see packages/go/RELEASING.md). */
@@ -192,9 +282,9 @@ const DETECTORS: ((dir: string, root: string) => Omit<DetectedProject, "path"> |
   detectGradle,
   detectSwift,
   (d) => simple(d, "go.mod", "Go", "go", [[/gin-gonic\/gin/, "Gin"], [/labstack\/echo/, "Echo"], [/gofiber\/fiber/, "Fiber"], [/go-chi\/chi/, "chi"]], GO_MODULE, "The Go SDK is coming soon. "),
-  (d) => simple(d, "Gemfile", "Ruby", "bundler", [[/['"]rails['"]/, "Rails"], [/['"]sinatra['"]/, "Sinatra"]], "rolloutlab"),
-  (d) => simple(d, "composer.json", "PHP", "composer", [[/laravel\/framework/, "Laravel"], [/symfony\/framework-bundle/, "Symfony"]], "rolloutlab/rolloutlab"),
-  (d) => simple(d, "Cargo.toml", "Rust", "cargo", [[/^\s*axum\s*=/m, "Axum"], [/^\s*actix-web\s*=/m, "Actix Web"], [/^\s*rocket\s*=/m, "Rocket"]], "rolloutlab"),
+  detectRuby,
+  detectPhp,
+  detectRust,
 ];
 
 /** Every project found under `root`: the root itself, its direct subfolders, and the children of monorepo folders. */

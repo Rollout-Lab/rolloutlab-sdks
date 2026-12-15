@@ -9,14 +9,14 @@ export interface Reference {
   text: string;
 }
 
-const EXTS = new Set([".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".dart", ".cs", ".py", ".go", ".rb", ".kt", ".swift", ".java", ".php", ".vue", ".svelte", ".html"]);
-const SKIP = new Set(["node_modules", ".git", "dist", "build", ".dart_tool", "bin", "obj", ".next", "coverage", "vendor", "Pods", ".turbo"]);
+const EXTS = new Set([".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".dart", ".cs", ".py", ".go", ".rb", ".kt", ".swift", ".java", ".php", ".rs", ".vue", ".svelte", ".html"]);
+const SKIP = new Set(["node_modules", ".git", "dist", "build", ".dart_tool", "bin", "obj", ".next", "coverage", "vendor", "Pods", ".turbo", "target"]);
 
 /**
  * Matches SDK-style calls (`rl.bool("checkout.v2", …)`, `isEnabled('x')`, `Flags.variation("y")`)
  * plus any string literal that exactly equals a known flag key.
  */
-const CALL = /\b(?:bool|isEnabled|string|number|json|variation|boolVariation|stringVariation|numberVariation|jsonVariation|detail|flag|getFlag|feature)\s*(?:<[^>]*>)?\(\s*["'`]([a-z0-9][a-z0-9._-]{1,99})["'`]/g;
+const CALL = /\b(?:enabled\?|bool|isEnabled|string|number|json|variation|boolVariation|stringVariation|numberVariation|jsonVariation|detail|state|flag|getFlag|feature)\s*(?:(?:::)?<[^>]*>)?\(\s*["'`]([a-z0-9][a-z0-9._-]{1,99})["'`]/g;
 const LITERAL = /["'`]([a-z0-9][a-z0-9._-]{1,99})["'`]/g;
 
 export function scan(root: string, knownKeys: string[] = []): Reference[] {

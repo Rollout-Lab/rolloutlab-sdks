@@ -10,6 +10,11 @@ packages/
   cli/           rolloutlab: CLI + MCP server (`npx rolloutlab mcp`)
   dart/          rolloutlab on pub.dev: SDK for Flutter apps and Dart servers
   go/            rolloutlab.dev/go: Go SDK (mirrored read-only to Rollout-Lab/rolloutlab-go)
+  ruby/          rolloutlab on RubyGems: SDK for Rails, Sinatra, Sidekiq and other Ruby apps
+  python/        rolloutlab on PyPI: SDK for Python servers, workers and scripts (sync and asyncio)
+  dotnet/        RolloutLab on NuGet: SDK for ASP.NET Core, workers, MAUI and Unity
+  java/          dev.rolloutlab:rolloutlab-java on Maven Central: SDK for Java and Kotlin servers, plus a Spring Boot starter
+  rust/          rolloutlab on crates.io: SDK for Rust servers (Axum, Actix Web, Tokio)
 integrations/
   agent-plugin/  One plugin for Claude Code (.claude-plugin) and Grok Build (.grok-plugin)
 ```
@@ -22,6 +27,10 @@ Docs: https://rolloutlab.dev/docs
 npm i @rolloutlab/js     # SDK
 npx rolloutlab --help    # CLI and MCP server
 flutter pub add rolloutlab   # Flutter / Dart SDK
+bundle add rolloutlab        # Ruby SDK
+pip install rolloutlab       # Python SDK
+dotnet add package RolloutLab   # C# / .NET SDK
+# Java / Kotlin: dev.rolloutlab:rolloutlab-java (Gradle or Maven)
 ```
 
 ```ts
@@ -46,6 +55,11 @@ npm test
 
 cd packages/dart && dart pub get && dart test   # Dart SDK
 cd packages/go && go test -race ./...           # Go SDK
+cd packages/ruby && rake test                   # Ruby SDK (uses the shared cases in packages/dart/test/fixtures)
+cd packages/python && PYTHONPATH=src python -m unittest discover -s tests   # Python SDK
+cd packages/dotnet && dotnet test               # .NET SDK
+cd packages/java && mvn test                     # Java SDK (Java 17+ for the Spring Boot starter)
+cd packages/rust && cargo test                     # Rust SDK
 ```
 
 Each SDK lives here under `packages/`. Swift, PHP and Go are also mirrored, read-only, to their own repos

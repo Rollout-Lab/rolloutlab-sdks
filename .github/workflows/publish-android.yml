@@ -1,0 +1,41 @@
+# Publishes packages/android to Maven Central (dev.rolloutlab:rolloutlab-android) when an android-v* tag is pushed.
+# Setup, once (PUBLISHING.md in the monorepo's packages/android):
+#   1. Verify the dev.rolloutlab namespace at central.sonatype.com and create a user token.
+#   2. Create a GPG signing key and publish its public key to keys.openpgp.org.
+#   3. Create the GitHub Actions environment "maven-central" in this repo with these secrets:
+#      MAVEN_CENTRAL_USERNAME, MAVEN_CENTRAL_PASSWORD (the user token), SIGNING_KEY (armored private key),
+#      SIGNING_KEY_PASSWORD.
+# Release: bump VERSION_NAME in packages/android/gradle.properties, RolloutlabClient.VERSION and CHANGELOG.md,
+# then push tag android-vX.Y.Z. The tag must match VERSION_NAME.
+name: Publish Android SDK
+on:
+  push:
+    tags: ["android-v[0-9]+.[0-9]+.[0-9]+*"]
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: maven-central
+    defaults:
+      run:
+        working-directory: packages/android
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Check the tag matches the version
+        run: |
+          version=$(grep '^VERSION_NAME=' gradle.properties | cut -d= -f2)
+          [ "android-v$version" = "$GITHUB_REF_NAME" ] || { echo "Tag $GITHUB_REF_NAME doesn't match VERSION_NAME=$version"; exit 1; }
+          grep -q "VERSION: String = \"$version\"" src/main/kotlin/dev/rolloutlab/android/Client.kt || { echo "RolloutlabClient.VERSION isn't $version"; exit 1; }
+      - run: ./gradlew --no-daemon test
+      - run: ./gradlew --no-daemon publishAndReleaseToMavenCentral --no-configuration-cache
+        env:
+          ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.SIGNING_KEY }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_KEY_PASSWORD }}

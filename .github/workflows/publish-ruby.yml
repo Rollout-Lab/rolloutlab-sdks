@@ -1,0 +1,36 @@
+# Publishes packages/ruby to RubyGems when a ruby-v* tag is pushed, using RubyGems trusted publishing
+# (GitHub OIDC, no RubyGems API key stored in GitHub).
+# Setup, once: on rubygems.org go to Settings > Trusted publishers (a "pending" publisher works before the
+# gem exists) and add GitHub Actions with repository Rollout-Lab/rolloutlab-sdks, workflow filename
+# publish-ruby.yml and environment "rubygems". Create the GitHub Actions environment "rubygems" in this
+# repo's settings (optionally with required reviewers).
+# Release: bump VERSION in packages/ruby/lib/rolloutlab/version.rb and CHANGELOG.md, then push tag ruby-vX.Y.Z.
+name: Publish Ruby gem
+on:
+  push:
+    tags: ["ruby-v[0-9]+.[0-9]+.[0-9]+*"]
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: rubygems
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: packages/ruby
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+      - name: Check the tag matches the gem version
+        run: |
+          version=$(ruby -Ilib -e 'require "rolloutlab/version"; print Rolloutlab::VERSION')
+          [ "ruby-v$version" = "$GITHUB_REF_NAME" ] || { echo "Tag $GITHUB_REF_NAME doesn't match version $version" >&2; exit 1; }
+      - run: rake test
+      - run: gem build rolloutlab.gemspec
+      - uses: rubygems/configure-rubygems-credentials@main
+      - run: gem push rolloutlab-*.gem

@@ -1,0 +1,80 @@
+{
+    "name": "rolloutlab/rolloutlab",
+    "description": "Rollout Lab feature flags and experiments for PHP, Laravel, Symfony and WordPress. Local evaluation with a shared ruleset cache.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "feature flags",
+        "feature toggles",
+        "ab testing",
+        "experimentation",
+        "remote config",
+        "laravel",
+        "symfony",
+        "wordpress"
+    ],
+    "homepage": "https://rolloutlab.dev/docs/php/",
+    "support": {
+        "docs": "https://rolloutlab.dev/docs/php/",
+        "issues": "https://github.com/Rollout-Lab/rolloutlab-sdks/issues",
+        "source": "https://github.com/Rollout-Lab/rolloutlab-php"
+    },
+    "authors": [
+        {
+            "name": "Rollout Lab",
+            "homepage": "https://rolloutlab.dev"
+        }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "ext-json": "*"
+    },
+    "require-dev": {
+        "illuminate/config": "^10.0 || ^11.0 || ^12.0",
+        "illuminate/container": "^10.0 || ^11.0 || ^12.0",
+        "illuminate/support": "^10.0 || ^11.0 || ^12.0",
+        "nyholm/psr7": "^1.8",
+        "phpunit/phpunit": "^10.5 || ^11.0",
+        "psr/http-client": "^1.0",
+        "psr/http-factory": "^1.0",
+        "psr/simple-cache": "^1.0 || ^2.0 || ^3.0",
+        "symfony/config": "^6.4 || ^7.0",
+        "symfony/dependency-injection": "^6.4 || ^7.0",
+        "symfony/http-kernel": "^6.4 || ^7.0",
+        "vlucas/phpdotenv": "^5.6"
+    },
+    "suggest": {
+        "ext-curl": "Faster HTTP requests (the SDK falls back to PHP streams without it)",
+        "ext-mbstring": "Faster bucketing of non-ASCII keys (the SDK has a pure-PHP fallback)",
+        "ext-apcu": "Share the ruleset between requests in memory, through any PSR-16 APCu cache",
+        "psr/http-client": "Send requests through your own PSR-18 HTTP client (with PSR-17 factories)",
+        "psr/simple-cache": "Share the ruleset through your framework's PSR-16 cache (Redis, APCu, Memcached)"
+    },
+    "autoload": {
+        "psr-4": {
+            "RolloutLab\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "RolloutLab\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "RolloutLab\\Laravel\\RolloutLabServiceProvider"
+            ],
+            "aliases": {
+                "RolloutLab": "RolloutLab\\Laravel\\Facades\\RolloutLab"
+            }
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable"
+}

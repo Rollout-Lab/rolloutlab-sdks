@@ -17,7 +17,11 @@ The \`rolloutlab\` MCP server is configured for coding agents; the \`rolloutlab\
 - Flag keys: lowercase kebab-case, namespaced by area — \`checkout.one-page\`, \`search.semantic\`.
 - Keep the old code path as the fallback. Read flags through the SDK, never hard-code values.
   SDKs: \`@rolloutlab/js\` (JavaScript/TypeScript), \`rolloutlab\` on pub.dev (Flutter/Dart),
-  \`rolloutlab.dev/go\` (Go).
+  \`rolloutlab.dev/go\` (Go), \`rolloutlab\` gem (Ruby), \`rolloutlab\` on PyPI (Python),
+  \`RolloutLab\` Swift package (iOS/macOS), \`RolloutLab\` on NuGet (C#/.NET),
+  \`dev.rolloutlab:rolloutlab-android\` (Kotlin Android), \`rolloutlab\` on crates.io (Rust),
+  \`rolloutlab/rolloutlab\` on Packagist (PHP).
+  Java/Kotlin servers: \`dev.rolloutlab:rolloutlab-java\` (Spring Boot: \`rolloutlab-spring-boot-starter\`).
 - Roll out: development 100% → int → production 1% → 10% → 50% → 100%. Always give a reason.
 - Production is protected: agent changes there become change requests a human approves.
 - When a flag has served one variation to everyone for two weeks, remove it from code, then archive it

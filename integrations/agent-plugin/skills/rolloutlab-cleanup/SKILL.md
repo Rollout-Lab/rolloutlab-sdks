@@ -8,7 +8,9 @@ description: Remove stale Rollout Lab feature flags from the codebase. Use when 
 1. Call `find_stale_flags` (default: unchanged for 14 days). Each result has `keepVariation` —
    the code path that stays.
 2. Call `scan_code_references` with `path: "."` to find every reference, plus flags that are
-   in code but unknown to Rollout Lab (usually typos — report them).
+   in code but unknown to Rollout Lab (usually typos — report them). The hosted server doesn't
+   have that tool: run `npx -y rolloutlab@latest scan . --json` if the CLI is signed in, or search
+   the repo for each flag key yourself.
 3. For each stale flag, one at a time:
    - Replace the flag check with the `keepVariation` path. For `on`, keep the new code; for
      `off`/`control`, keep the old code.
