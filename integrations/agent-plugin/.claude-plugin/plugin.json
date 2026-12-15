@@ -1,6 +1,6 @@
 {
   "name": "rolloutlab",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Create feature flags, roll them out safely, flip kill switches, run A/B/n experiments and clean up stale flags without leaving your agent. Signs in with your Rollout Lab account; no token to copy.",
   "author": {
     "name": "Rollout Lab",
@@ -17,12 +17,6 @@
     "mcp"
   ],
   "displayName": "Rollout Lab",
-  "mcpServers": {
-    "rolloutlab": {
-      "type": "http",
-      "url": "https://mcp.rolloutlab.dev/mcp"
-    }
-  },
   "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://rolloutlab.dev/docs/agents/",
   "supportUrl": "https://rolloutlab.dev/support/",
@@ -31,9 +25,7 @@
   "network": {
     "hosts": [
       "mcp.rolloutlab.dev",
-      "app.rolloutlab.dev",
-      "api.rolloutlab.dev",
-      "registry.npmjs.org"
+      "app.rolloutlab.dev"
     ]
   }
 }
