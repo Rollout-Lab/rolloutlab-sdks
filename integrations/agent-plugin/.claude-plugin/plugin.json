@@ -1,6 +1,6 @@
 {
   "name": "rolloutlab",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Create feature flags, roll them out safely, flip kill switches, run A/B/n experiments and clean up stale flags without leaving your agent. Signs in with your Rollout Lab account; no token to copy.",
   "author": {
     "name": "Rollout Lab",
