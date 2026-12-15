@@ -120,8 +120,8 @@ jobs:
           cache: maven
       - name: Core and SDK on Java 11
         run: JAVA_HOME=$JAVA_HOME_11_X64 mvn -B -q -pl rolloutlab-core,rolloutlab-java test
-      - name: All modules, with sources and javadoc as for a release
-        run: mvn -B -q -P release -Dgpg.skip verify
+      - name: All modules, with sources and javadoc as for a release (installed for the starter step)
+        run: mvn -B -q -P release -Dgpg.skip install
       - name: Spring Boot starter on Spring Boot 4
         run: mvn -B -q -pl rolloutlab-spring-boot-starter test -Dspring-boot.version=4.2.0
   rust:
