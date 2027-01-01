@@ -64,8 +64,9 @@ export class Api {
   foundUs = () => this.req("GET", "/admin/found-us");
   usage = () => this.req("GET", "/usage");
   tokens = () => this.req<any[]>("GET", "/tokens");
-  createToken = (name: string, kind: "human" | "agent" | "integration", expiresInDays?: number, scope?: IntegrationScope) =>
-    this.req("POST", "/tokens", { name, kind, expiresInDays, ...scope });
+  /** limits: personal and agent tokens only (ROL-25): the projects and environment keys the token may use. */
+  createToken = (name: string, kind: "human" | "agent" | "integration", expiresInDays?: number, scope?: IntegrationScope, limits?: { projects?: string[]; environments?: string[] }) =>
+    this.req("POST", "/tokens", { name, kind, expiresInDays, ...scope, ...limits });
   revokeToken = (id: string) => this.req("DELETE", `/tokens/${encodeURIComponent(id)}`);
   /** Embed session for the flag admin widget (ROL-79). Call with an integration token. */
   createEmbedSession = (s: { actor: string; environments?: string[]; flags?: string[]; actions?: ("read" | "toggle" | "rollout")[]; ttlSeconds?: number; origins?: string[] }) =>
@@ -141,6 +142,8 @@ export class Api {
   projects = () => this.req("GET", "/projects");
   createProject = (key: string, name?: string) => this.req("POST", "/projects", { key, name });
   getProject = (key = this.cfg.project!) => this.req("GET", `/projects/${encodeURIComponent(key)}`);
+  /** SDK names and versions seen per environment in the last 30 days (ROL-439). */
+  sdkVersions = (key = this.cfg.project!) => this.req("GET", `/projects/${encodeURIComponent(key)}/sdk-versions`);
   renameProject = (name: string, key = this.cfg.project!) => this.req("PATCH", `/projects/${encodeURIComponent(key)}`, { name });
   /** Deletes the project and everything in it. Owners and admins only; `confirm` must repeat the key. */
   deleteProject = (key: string, confirm: string) => this.req("DELETE", `/projects/${encodeURIComponent(key)}`, { confirm });
@@ -153,8 +156,17 @@ export class Api {
   updateLabel = (name: string, patch: { name?: string; color?: string; description?: string }) =>
     this.req("PATCH", `/projects/${this.project}/labels/${encodeURIComponent(name)}`, patch);
   deleteLabel = (name: string) => this.req("DELETE", `/projects/${this.project}/labels/${encodeURIComponent(name)}`);
+  // Project and environment access (ROL-25)
+  projectAccess = () => this.req<any>("GET", `/projects/${this.project}/access`);
+  setProjectRestricted = (restricted: boolean) => this.req<any>("PATCH", `/projects/${this.project}/access`, { restricted });
+  setProjectMemberRole = (userId: string, role: "admin" | "developer" | "viewer") =>
+    this.req<any>("PUT", `/projects/${this.project}/access/members/${encodeURIComponent(userId)}`, { role });
+  removeProjectMember = (userId: string) => this.req<any>("DELETE", `/projects/${this.project}/access/members/${encodeURIComponent(userId)}`);
+  /** editors null = everyone who can change the project; a list of user ids = only those people (and project admins). */
+  setEnvironmentEditors = (env: string, editors: string[] | null) =>
+    this.req<any>("PUT", `/projects/${this.project}/environments/${encodeURIComponent(env)}/access`, { editors });
 
-  flags = (q?: { q?: string; tag?: string }) => {
+  flags = (q?: { q?: string; tag?: string; group?: string }) => {
     const qs = new URLSearchParams(Object.entries(q ?? {}).filter(([, v]) => v) as [string, string][]).toString();
     return this.req<any[]>("GET", `/projects/${this.project}/flags${qs ? `?${qs}` : ""}`);
   };
@@ -169,7 +181,7 @@ export class Api {
 
   private envPath = (flag: string, env?: string) =>
     `/projects/${this.project}/flags/${encodeURIComponent(flag)}/environments/${encodeURIComponent(env ?? this.environment)}`;
-  toggle = (flag: string, enabled: boolean, env?: string, reason?: string) => this.req("POST", `${this.envPath(flag, env)}/toggle`, { enabled, reason });
+  toggle = (flag: string, enabled: boolean, env?: string, reason?: string, requestApproval?: boolean) => this.req("POST", `${this.envPath(flag, env)}/toggle`, { enabled, reason, ...(requestApproval ? { requestApproval } : {}) });
   rollout = (flag: string, body: Record<string, unknown>, env?: string) => this.req("POST", `${this.envPath(flag, env)}/rollout`, body);
   setConfig = (flag: string, config: Record<string, unknown>, env?: string) => this.req("PUT", this.envPath(flag, env), config);
   upsertRule = (flag: string, rule: Record<string, unknown>, env?: string, reason?: string) => this.req("POST", `${this.envPath(flag, env)}/rules`, { rule, reason });
@@ -201,6 +213,98 @@ export class Api {
   explain = (context: Record<string, unknown>, env?: string, flags?: string[]) =>
     this.req("POST", `/projects/${this.project}/environments/${encodeURIComponent(env ?? this.environment)}/explain`, { context, flags });
 
+  // Segments (ROL-349): per environment
+  private segPath = (env?: string) => `/projects/${this.project}/environments/${encodeURIComponent(env ?? this.environment)}/segments`;
+  segments = (env?: string) => this.req<any[]>("GET", this.segPath(env));
+  segment = (key: string, env?: string) => this.req<any>("GET", `${this.segPath(env)}/${encodeURIComponent(key)}`);
+  /** Creates or replaces a segment: fields you leave out are cleared. */
+  putSegment = (key: string, seg: { name?: string; description?: string; included?: string[]; excluded?: string[]; rules?: unknown[]; reason?: string }, env?: string) =>
+    this.req<any>("PUT", `${this.segPath(env)}/${encodeURIComponent(key)}`, seg);
+  deleteSegment = (key: string, env?: string, reason?: string) =>
+    this.req("DELETE", `${this.segPath(env)}/${encodeURIComponent(key)}${reason ? `?reason=${encodeURIComponent(reason)}` : ""}`);
+  // Flag groups (ROL-589), Pro plan and up. A flag is in one group at most; a group has a kill switch per environment.
+  private groupPath = (key: string) => `/projects/${this.project}/flag-groups/${encodeURIComponent(key)}`;
+  flagGroups = () => this.req<any[]>("GET", `/projects/${this.project}/flag-groups`);
+  flagGroup = (key: string) => this.req<any>("GET", this.groupPath(key));
+  createFlagGroup = (input: { key: string; name?: string; description?: string; flags?: string[] }) => this.req<any>("POST", `/projects/${this.project}/flag-groups`, input);
+  updateFlagGroup = (key: string, patch: { name?: string; description?: string; addFlags?: string[]; removeFlags?: string[] }) => this.req<any>("PATCH", this.groupPath(key), patch);
+  /** Deletes the group and keeps its flags. */
+  deleteFlagGroup = (key: string) => this.req<any>("DELETE", this.groupPath(key));
+  /** The group's kill switch: every flag in it serves its off variation in the environment until the group is restored. */
+  killFlagGroup = (key: string, input: { reason: string; dryRun?: boolean }, env?: string) =>
+    this.req<any>("POST", `${this.groupPath(key)}/environments/${encodeURIComponent(env ?? this.environment)}/kill`, input);
+  restoreFlagGroup = (key: string, input: { reason?: string; dryRun?: boolean } = {}, env?: string) =>
+    this.req<any>("POST", `${this.groupPath(key)}/environments/${encodeURIComponent(env ?? this.environment)}/restore`, input);
+
+  /** The products in the dashboard's menu, and whether this org can use each one. */
+  products = () => this.req<{ key: string; name: string; beta: boolean; access: boolean }[]>("GET", "/me/products");
+
+  // Vigil (monitoring) and Airlock (sign-in), in beta (ROL-622). Everything belongs to one environment.
+  private envRoot = (product: "vigil" | "auth") => `/projects/${this.project}/environments/${encodeURIComponent(this.environment)}/${product}`;
+  private vigil = <T = any>(method: string, path: string, body?: unknown) => this.req<T>(method, `${this.envRoot("vigil")}${path}`, body);
+  private query = (q: Record<string, unknown>) => {
+    const qs = new URLSearchParams(Object.entries(q).filter(([, v]) => v !== undefined && v !== "").map(([k, v]) => [k, String(v)])).toString();
+    return qs ? `?${qs}` : "";
+  };
+  vigilOverview = () => this.vigil("GET", "/overview");
+  vigilLogs = (q: { service?: string; level?: string; q?: string; hours?: number; limit?: number; issueId?: number; before?: number } = {}) => this.vigil("GET", `/logs${this.query(q)}`);
+  vigilErrors = (q: { status?: string; sort?: string; q?: string; service?: string } = {}) => this.vigil("GET", `/issues${this.query(q)}`);
+  vigilError = (id: number) => this.vigil("GET", `/issues/${id}`);
+  vigilSetError = (id: number, status: "open" | "resolved" | "ignored") => this.vigil("PATCH", `/issues/${id}`, { status });
+  vigilAlerts = () => this.vigil<any[]>("GET", "/alerts");
+  /** subject: a firing alert's `key` from the overview. */
+  vigilAck = (ruleId: number, subject: string, on = true) => this.vigil("POST", "/alerts/ack", { ruleId, subject, on });
+  vigilChecks = () => this.vigil<any[]>("GET", "/checks");
+  vigilDeleteCheck = (id: number) => this.vigil("DELETE", `/checks/${id}`);
+  /** Creates a check, or with an id changes only what you pass. The API replaces the whole check, so this reads it first. */
+  vigilPatchCheck = async (id: number | undefined, patch: { name?: string; url?: string; contains?: string; expectStatus?: number[]; host?: string; port?: number; intervalSeconds?: number; enabled?: boolean }) => {
+    const { name, intervalSeconds, enabled, ...config } = patch;
+    const old = id === undefined ? undefined : (await this.vigilChecks()).find((c) => c.id === id);
+    if (id !== undefined && !old) throw new ApiError(404, { message: `There's no check ${id} in "${this.environment}".` });
+    const kind = config.url ? "http" : config.host ? "tcp" : old?.kind;
+    if (!kind) throw new Error("Give a url, or a host and a port.");
+    return this.vigil(old ? "PUT" : "POST", old ? `/checks/${id}` : "/checks", {
+      name: name ?? old?.name, kind, config: { ...(old?.kind === kind ? old?.config : {}), ...config }, intervalSeconds: intervalSeconds ?? old?.intervalSeconds, enabled: enabled ?? old?.enabled,
+    });
+  };
+  vigilRules = () => this.vigil<any[]>("GET", "/rules");
+  vigilDeleteRule = (id: number) => this.vigil("DELETE", `/rules/${id}`);
+  /** minutes: 0 turns the rule's messages back on. */
+  vigilMuteRule = (id: number, minutes: number) => this.vigil("POST", `/rules/${id}/mute`, { minutes });
+  /** Creates a rule, or with an id changes only what you pass. */
+  vigilPatchRule = async (id: number | undefined, patch: Record<string, unknown>) => {
+    const { name, kind: newKind, channelIds, repeatMinutes, enabled, ...config } = patch;
+    const old = id === undefined ? undefined : (await this.vigilRules()).find((r) => r.id === id);
+    if (id !== undefined && !old) throw new ApiError(404, { message: `There's no rule ${id} in "${this.environment}".` });
+    const kind = newKind ?? old?.kind;
+    return this.vigil(old ? "PUT" : "POST", old ? `/rules/${id}` : "/rules", {
+      name: name ?? old?.name, kind, config: { ...(old?.kind === kind ? old?.config : {}), ...config }, channelIds: channelIds ?? old?.channelIds, repeatMinutes: repeatMinutes ?? old?.repeatMinutes, enabled: enabled ?? old?.enabled,
+    });
+  };
+  vigilChannels = () => this.vigil<any[]>("GET", "/channels");
+  vigilTestChannel = (id: number) => this.vigil<{ ok: boolean; detail: string }>("POST", `/channels/${id}/test`);
+
+  private auth = <T = any>(method: string, path = "", body?: unknown) => this.req<T>(method, `${this.envRoot("auth")}${path}`, body);
+  airlock = () => this.auth("GET");
+  airlockSetUp = (name: string) => this.auth("POST", "", { name });
+  airlockUpdate = (patch: Record<string, unknown>) => this.auth("PATCH", "", patch);
+  airlockUsers = (q: { q?: string; limit?: number; offset?: number } = {}) => this.auth("GET", `/users${this.query(q)}`);
+  airlockUser = (id: string) => this.auth("GET", `/users/${encodeURIComponent(id)}`);
+  airlockBlockUser = (id: string, blocked: boolean) => this.auth("PATCH", `/users/${encodeURIComponent(id)}`, { blocked });
+  airlockSignOutUser = (id: string) => this.auth("POST", `/users/${encodeURIComponent(id)}/sign-out`);
+  airlockInvites = () => this.auth("GET", "/invites");
+  /** Invites people by email, or makes a code. Agents can only make codes. */
+  airlockInvite = (input: { emails?: string[]; code?: string; maxUses?: number; note?: string; offerId?: string; expiresAt?: string | null }) => this.auth("POST", "/invites", input);
+  airlockDeleteInvite = (id: string) => this.auth("DELETE", `/invites/${encodeURIComponent(id)}`);
+  airlockOffers = () => this.auth<any[]>("GET", "/offers");
+  airlockCreateOffer = (offer: Record<string, unknown>) => this.auth("POST", "/offers", offer);
+  airlockUpdateOffer = (id: string, patch: Record<string, unknown>) => this.auth("PATCH", `/offers/${encodeURIComponent(id)}`, patch);
+  airlockGiveOffer = (id: string, email: string) => this.auth("POST", `/offers/${encodeURIComponent(id)}/give`, { email });
+  airlockKeys = () => this.auth<any[]>("GET", "/keys");
+  airlockCreateKey = (name: string) => this.auth("POST", "/keys", { name });
+  airlockRevokeKey = (id: string) => this.auth("DELETE", `/keys/${encodeURIComponent(id)}`);
+  airlockEvents = () => this.auth<any[]>("GET", "/events");
+
   history = (flag: string, limit = 50) => this.req<any[]>("GET", `/projects/${this.project}/flags/${encodeURIComponent(flag)}/history?limit=${limit}`);
   stats = (flag: string, days = 30) => this.req("GET", `/projects/${this.project}/flags/${encodeURIComponent(flag)}/stats?days=${days}`);
   insights = () => this.req("GET", `/projects/${this.project}/insights`);
@@ -209,6 +313,23 @@ export class Api {
   audit = (limit = 20) => this.req<any[]>("GET", `/projects/${this.project}/audit?limit=${limit}`);
   changeRequests = () => this.req<any[]>("GET", `/projects/${this.project}/change-requests`);
   review = (id: string, decision: "approve" | "reject") => this.req("POST", `/change-requests/${encodeURIComponent(id)}/${decision}`);
+  // Scheduled changes (ROL-355). runAt: ISO-8601 with a zone ("2026-12-22T14:00:00Z") or epoch ms; stored and sent in UTC.
+  scheduleChange = (flag: string, change: Record<string, unknown>, runAt: string | number, opts: { env?: string; reason?: string; timezone?: string } = {}) =>
+    this.req("POST", `${this.envPath(flag, opts.env)}/scheduled-changes`, { change, runAt, reason: opts.reason, timezone: opts.timezone });
+  scheduledChanges = (q: { status?: string; flag?: string; environment?: string } = {}) => {
+    const qs = new URLSearchParams(Object.entries(q).filter(([, v]) => v) as [string, string][]).toString();
+    return this.req<any[]>("GET", `/projects/${this.project}/scheduled-changes${qs ? `?${qs}` : ""}`);
+  };
+  scheduledChange = (id: string) => this.req("GET", `/projects/${this.project}/scheduled-changes/${encodeURIComponent(id)}`);
+  updateScheduledChange = (id: string, patch: { runAt?: string | number; reason?: string; timezone?: string | null; change?: Record<string, unknown> }) =>
+    this.req("PATCH", `/projects/${this.project}/scheduled-changes/${encodeURIComponent(id)}`, patch);
+  cancelScheduledChange = (id: string) => this.req("DELETE", `/projects/${this.project}/scheduled-changes/${encodeURIComponent(id)}`);
+  reviewScheduledChange = (id: string, decision: "approve" | "reject") =>
+    this.req("POST", `/projects/${this.project}/scheduled-changes/${encodeURIComponent(id)}/${decision}`);
+  // Approval policies (ROL-27): how many approvals an environment's change requests need and who gives them. Team and up.
+  approvalPolicy = (env: string) => this.req("GET", `/projects/${this.project}/environments/${encodeURIComponent(env)}/approval-policy`);
+  setApprovalPolicy = (env: string, patch: Record<string, unknown>) => this.req("PUT", `/projects/${this.project}/environments/${encodeURIComponent(env)}/approval-policy`, patch);
+  resetApprovalPolicy = (env: string) => this.req("DELETE", `/projects/${this.project}/environments/${encodeURIComponent(env)}/approval-policy`);
 
   experiments = () => this.req<any[]>("GET", `/projects/${this.project}/experiments`);
   createExperiment = (input: Record<string, unknown>) => this.req("POST", `/projects/${this.project}/experiments`, input);

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.rolloutlab/rolloutlab",
+  "title": "Rollout Lab",
+  "description": "Feature flags, rollouts and A/B tests that your coding agent can create, roll out and clean up.",
+  "websiteUrl": "https://rolloutlab.dev/docs/agents/",
+  "repository": {
+    "url": "https://github.com/Rollout-Lab/rolloutlab-sdks",
+    "source": "github",
+    "subfolder": "packages/cli"
+  },
+  "version": "0.3.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "rolloutlab",
+      "version": "0.3.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "ROLLOUTLAB_TOKEN",
+          "description": "Agent token (rl_agent_...). Optional: without it the server uses the token that `rolloutlab login` saved.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "ROLLOUTLAB_PROJECT",
+          "description": "Default project key. Optional.",
+          "isRequired": false
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.rolloutlab.dev/mcp"
+    }
+  ]
+}

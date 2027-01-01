@@ -37,7 +37,7 @@ export interface SdkInfo {
 
 const SKIP = new Set(["node_modules", ".git", "dist", "build", ".dart_tool", "bin", "obj", ".next", "coverage", "vendor", "Pods", ".turbo", "target", "out", ".venv", "venv", "__pycache__"]);
 const MONOREPO_DIRS = new Set(["apps", "packages", "services", "libs", "examples"]);
-const REST_NOTE = "Not released yet. Until it ships, call the SDK API directly: POST https://api.rolloutlab.dev/sdk/v1/evaluate with an SDK key returns every flag for a context (docs: https://rolloutlab.dev/docs/api/#sdk-api). Don't invent a package name.";
+const REST_NOTE = "Not released yet. Until it ships, call the SDK API directly: POST https://api.rolloutlab.dev/sdk/v1/evaluate with an SDK key returns every flag for a context (docs: https://rolloutlab.dev/docs/reference/api/#sdk-api). Don't invent a package name.";
 
 const read = (p: string) => {
   try {
@@ -101,7 +101,7 @@ function detectJs(dir: string, root: string): Omit<DetectedProject, "path"> | nu
       package: "@rolloutlab/js",
       install: `${add} @rolloutlab/js`,
       released: true,
-      note: "Create one client where the app starts (server key on the server, client key in the browser) and read flags through it. Docs: https://rolloutlab.dev/docs/sdk/",
+      note: "Create one client where the app starts (server key on the server, client key in the browser) and read flags through it. Docs: https://rolloutlab.dev/docs/sdks/",
     },
   };
 }
@@ -149,7 +149,7 @@ function detectPhp(dir: string): Omit<DetectedProject, "path"> | null {
       package: "rolloutlab/rolloutlab",
       install: null,
       released: false,
-      note: `The PHP SDK (Laravel and Symfony support built in) is coming soon to Packagist as rolloutlab/rolloutlab; docs: https://rolloutlab.dev/docs/php/. ${REST_NOTE.replace("Not released yet. ", "")}`,
+      note: `The PHP SDK (Laravel and Symfony support built in) is coming soon to Packagist as rolloutlab/rolloutlab; docs: https://rolloutlab.dev/docs/sdks/php/. ${REST_NOTE.replace("Not released yet. ", "")}`,
     },
   };
 }
@@ -160,7 +160,7 @@ function detectPython(dir: string): Omit<DetectedProject, "path"> | null {
   const text = ["pyproject.toml", "requirements.txt", "setup.py", "Pipfile"].map((f) => read(join(dir, f))).join("\n").toLowerCase();
   const framework = /\bdjango\b/.test(text) ? "Django" : /\bfastapi\b/.test(text) ? "FastAPI" : /\bflask\b/.test(text) ? "Flask" : undefined;
   const pm = has(dir, "uv.lock") ? "uv" : has(dir, "poetry.lock") || /\[tool\.poetry\]/.test(text) ? "poetry" : has(dir, "Pipfile") ? "pipenv" : "pip";
-  return { manifest, language: "Python", framework, packageManager: pm, side: "server", sdkInstalled: /\brolloutlab\b/.test(text), sdk: { package: "rolloutlab", install: null, released: false, note: `The Python SDK is coming soon to PyPI (docs: https://rolloutlab.dev/docs/python/). ${REST_NOTE.replace("Not released yet. ", "")}` } };
+  return { manifest, language: "Python", framework, packageManager: pm, side: "server", sdkInstalled: /\brolloutlab\b/.test(text), sdk: { package: "rolloutlab", install: null, released: false, note: `The Python SDK is coming soon to PyPI (docs: https://rolloutlab.dev/docs/sdks/python/). ${REST_NOTE.replace("Not released yet. ", "")}` } };
 }
 
 function detectDotnet(dir: string): Omit<DetectedProject, "path"> | null {
@@ -180,7 +180,7 @@ function detectDotnet(dir: string): Omit<DetectedProject, "path"> | null {
       package: framework === "ASP.NET Core" ? "RolloutLab.Extensions.Hosting" : "RolloutLab",
       install: null,
       released: false,
-      note: `The .NET SDK is coming soon to NuGet (docs: https://rolloutlab.dev/docs/dotnet/). ${REST_NOTE.replace("Not released yet. ", "")}`,
+      note: `The .NET SDK is coming soon to NuGet (docs: https://rolloutlab.dev/docs/sdks/dotnet/). ${REST_NOTE.replace("Not released yet. ", "")}`,
     },
   };
 }
@@ -206,7 +206,7 @@ function jvmSdk(framework: string | undefined, manifest: string): SdkInfo {
     package: `dev.rolloutlab:${artifact}`,
     install: null,
     released: false,
-    note: `The Java/Kotlin SDK is coming soon to Maven Central; once it's there, add ${how} dev.rolloutlab:${artifact} (docs: https://rolloutlab.dev/docs/java/). ${REST_NOTE.replace("Not released yet. ", "")}`,
+    note: `The Java/Kotlin SDK is coming soon to Maven Central; once it's there, add ${how} dev.rolloutlab:${artifact} (docs: https://rolloutlab.dev/docs/sdks/java/). ${REST_NOTE.replace("Not released yet. ", "")}`,
   };
 }
 
@@ -228,7 +228,7 @@ function detectSwift(dir: string): Omit<DetectedProject, "path"> | null {
     packageManager: manifest === "Podfile" ? "cocoapods" : "swift package manager",
     side: server ? "server" : "client",
     sdkInstalled: /rolloutlab/i.test(text),
-    sdk: { package: "RolloutLab", install: null, released: false, note: `The Swift package RolloutLab (Swift Package Manager, product "RolloutLab") is coming soon. Docs: https://rolloutlab.dev/docs/swift/. ${REST_NOTE.replace("Not released yet. ", "")}` },
+    sdk: { package: "RolloutLab", install: null, released: false, note: `The Swift package RolloutLab (Swift Package Manager, product "RolloutLab") is coming soon. Docs: https://rolloutlab.dev/docs/sdks/swift/. ${REST_NOTE.replace("Not released yet. ", "")}` },
   };
 }
 
@@ -274,6 +274,20 @@ function detectRuby(dir: string): Omit<DetectedProject, "path"> | null {
 /** The Go SDK's module path (packages/go, published from Rollout-Lab/rolloutlab-go; see packages/go/RELEASING.md). */
 const GO_MODULE = "rolloutlab.dev/go";
 
+function detectGo(dir: string): Omit<DetectedProject, "path"> | null {
+  const p = simple(dir, "go.mod", "Go", "go", [[/gin-gonic\/gin/, "Gin"], [/labstack\/echo/, "Echo"], [/gofiber\/fiber/, "Fiber"], [/go-chi\/chi/, "chi"]], GO_MODULE);
+  if (!p) return null;
+  return {
+    ...p,
+    sdk: {
+      package: GO_MODULE,
+      install: `go get ${GO_MODULE}`,
+      released: true,
+      note: "Create one client with rolloutlab.New and a server key when the program starts, share it, and Close it on shutdown. Docs: https://rolloutlab.dev/docs/sdks/go/",
+    },
+  };
+}
+
 const DETECTORS: ((dir: string, root: string) => Omit<DetectedProject, "path"> | null)[] = [
   detectJs,
   detectDart,
@@ -281,7 +295,7 @@ const DETECTORS: ((dir: string, root: string) => Omit<DetectedProject, "path"> |
   detectDotnet,
   detectGradle,
   detectSwift,
-  (d) => simple(d, "go.mod", "Go", "go", [[/gin-gonic\/gin/, "Gin"], [/labstack\/echo/, "Echo"], [/gofiber\/fiber/, "Fiber"], [/go-chi\/chi/, "chi"]], GO_MODULE, "The Go SDK is coming soon. "),
+  detectGo,
   detectRuby,
   detectPhp,
   detectRust,
